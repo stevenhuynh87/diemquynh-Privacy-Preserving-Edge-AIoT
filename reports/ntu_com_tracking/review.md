@@ -42,7 +42,8 @@ Còn cần đối chiếu hệ số và mốc giải phẫu với tài liệu Wi
 xác minh FPS, và đối chiếu video RGB khi được cấp quyền.
 
 ## Tệp minh chứng
-- summary.csv
+- Bảng tổng hợp CSV chỉ tồn tại local, chưa có trên main; xem bảng ghi
+  trong báo cáo là số đã cung cấp trước đây, chưa tái kiểm từ repo.
 - *_frames.csv
 - *_joints.csv
 

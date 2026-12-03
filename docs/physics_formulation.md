@@ -49,18 +49,22 @@ PhysicsExtractor(
     joints,
     fps,
     *,
-    window_length,
-    polyorder,
-    h_thr,
+    sg_window_s=0.25,
+    peak_window_s=0.5,
+    window_length=None,
+    polyorder=2,
+    h_thr=None,
+    tracking_state=None,
 ) -> dict
 
 Giới hạn và điều kiện của bản hiện tại:
 - Chỉ hỗ trợ định dạng NTU 25 khớp: (T, 25, 3).
 - Các frame phải cách đều nhau theo thời gian.
-- Người gọi cung cấp window_length, polyorder và h_thr.
+- Người gọi có thể override cửa sổ và cung cấp h_thr khi đã có
+  mốc sàn/ngưỡng tương thích; mặc định chưa áp dụng T_ground.
 - Theo quy ước hiện tại của hàm, đầu vào có sàn tại z = 0.
 - Hàm không tự hiệu chỉnh mặt sàn hoặc chuyển hệ tọa độ.
-- Hàm chưa nhận hoặc xử lý tracking state.
+- Có thể nhận tracking_state để trả cờ chất lượng theo frame; không nội suy.
 - Cần tọa độ hữu hạn và vector hông → cổ khác 0.
 
 Điều kiện sàn tại z = 0 là quy ước triển khai hiện tại để
@@ -109,9 +113,13 @@ Planning Mục 7.2 yêu cầu đạo hàm số có làm trơn Savitzky–Golay.
 
 Quy ước triển khai hiện tại:
 - Tính đạo hàm bậc hai trực tiếp từ chuỗi độ cao.
-- Toàn bộ chuỗi đầu vào được xem là một cửa sổ.
-- a_peak trả về một số vô hướng cho cửa sổ đó.
-- Chưa triển khai chuỗi a_peak trên các cửa sổ trượt.
+- Đạo hàm dùng cửa sổ SG; cửa sổ đỉnh theo thời gian được định nghĩa
+  riêng, không đồng nhất với cửa sổ SG.
+- a_peak vô hướng trên toàn clip được giữ để tương thích mã cũ.
+- a_peak_t[i] là max |a_z| trong cửa sổ trượt nhân quả kết thúc tại i.
+- peak_window_s mặc định 0,5 s và sg_window_s mặc định 0,25 s
+  là lựa chọn triển khai thử nghiệm; mã đổi sang frame theo fps.
+- window_length theo frame vẫn được hỗ trợ khi truyền tường minh.
 - Dùng mode="interp".
 - Chưa chốt cấu hình cửa sổ/bậc đa thức cho clip thật.
 
@@ -256,23 +264,22 @@ Diễn giải:
 
 Tệp minh chứng:
 - reports/ntu_com_tracking/review.md.
-- reports/ntu_com_tracking/summary.csv.
-- reports/ntu_com_tracking/*_frames.csv.
-- reports/ntu_com_tracking/*_joints.csv.
+- Các CSV phân tích local chưa có trên main; khi đối chiếu số liệu
+  nêu trên cần file gốc hoặc chạy lại audit, chưa coi bảng là tái lập được.
 
 ## 6. Kiểm thử trên dữ liệu tổng hợp
 
 File test: tests/test_physics_extractor.py.
 
 Kết quả chạy:
-- 9 passed in 1.99s.
+- File test Phần 1 trên main trước bổ sung: 10 test, theo thầy chạy đều pass.
+- Sau bổ sung: xem log ở reports/physics_extractor_verification.md.
 - Python 3.11.7.
 - pytest 9.1.1.
 
-Log:
-reports/physics_extractor_tests.txt
+Lệnh tái tạo: `python -m pytest -q tests/test_physics_extractor.py`.
 
-### 6.1. Phạm vi chín test
+### 6.1. Phạm vi mười test ban đầu
 
 1. Vận tốc, gia tốc và gia tốc đỉnh của rơi tự do lý tưởng.
 2. Từ chối FPS bằng 0.
@@ -283,6 +290,7 @@ reports/physics_extractor_tests.txt
 7. Thời gian dưới ngưỡng và đặt lại khi bằng ngưỡng.
 8. Clip bắt đầu dưới ngưỡng.
 9. Test tích hợp đủ h, v_z, a_peak, theta và T_ground.
+10. Test tích hợp bất biến khi dịch mốc độ cao và ngưỡng tương ứng.
 
 ### 6.2. Cấu hình test rơi tự do
 
@@ -329,7 +337,8 @@ Chưa chứng minh:
 - [x] Có hàm tính thời gian liên tục dưới ngưỡng.
 - [x] Có PhysicsExtractor nhận chuỗi khớp 3D NTU.
 - [x] Đã kiểm tra tracking đầu vào trên ba clip.
-- [x] Đã rà và chạy chín test.
+- [x] Đã rà và chạy mười test ban đầu; đã bổ sung test có nhiễu,
+  cửa sổ ngắn hơn clip và va chạm (chi tiết ở báo cáo xác minh mới).
 - [x] Test tích hợp kiểm tra đủ năm đầu ra trên dữ liệu tổng hợp.
 
 ### 7.2. Chưa hoàn thành

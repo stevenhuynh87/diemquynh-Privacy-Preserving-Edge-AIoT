@@ -325,8 +325,11 @@ def PhysicsExtractor(
     fps,
     *,
     window_length=None,
+    sg_window_s=0.25,
+    peak_window_s=0.5,
     polyorder=2,
     h_thr=None,
+    tracking_state=None,
 ):
     """
     PhysicsExtractor cho NTU 25 khớp.
@@ -335,7 +338,9 @@ def PhysicsExtractor(
     - joints: (T, 25, 3), đơn vị mét.
     - Trục z hướng lên.
     - fps: tần số lấy mẫu.
-    - window_length: cửa sổ Savitzky-Golay.
+    - sg_window_s: cửa sổ Savitzky-Golay theo giây (đề xuất thử nghiệm).
+    - window_length: override theo frame, giữ tương thích mã cũ.
+    - peak_window_s: cửa sổ trượt nhân quả của a_peak(t), theo giây.
     - polyorder: bậc đa thức.
     - h_thr: ngưỡng độ cao COM, đơn vị mét.
 
@@ -354,11 +359,12 @@ def PhysicsExtractor(
     - Nếu h_thr=None thì T_ground=None.
     - h_thr phải cùng hệ tọa độ và mốc độ cao
       với joints.
-    - Toàn bộ chuỗi là cửa sổ tính a_peak.
+    - a_peak(t) lấy max |a_z| từ frame hiện tại và các frame trước
+      trong cửa sổ; a_peak vô hướng toàn clip được giữ để tương thích.
 
     Giới hạn:
     - Cần ít nhất 3 frame.
-    - Chưa xử lý tracking state.
+    - tracking_state chỉ cung cấp cờ chất lượng; không sửa hay nội suy pose.
     - Chưa tự hiệu chỉnh mặt sàn.
     - h là tọa độ COM theo z; chỉ là chiều cao
       so với sàn khi mốc tọa độ được xác định.
@@ -375,15 +381,17 @@ def PhysicsExtractor(
     height = com[:, 2]
 
     # 3. Cấu hình Savitzky-Golay mặc định
+    if not np.isfinite(fps) or fps <= 0:
+        raise ValueError("fps must be finite and positive")
+    if not np.isfinite(peak_window_s) or peak_window_s <= 0:
+        raise ValueError("peak_window_s must be finite and positive")
     if window_length is None:
-
-        n_frames = len(height)
-
-        window_length = min(
-            7,
-            n_frames if n_frames % 2 == 1
-            else n_frames - 1,
-        )
+        if not np.isfinite(sg_window_s) or sg_window_s <= 0:
+            raise ValueError("sg_window_s must be finite and positive")
+        # Nearest odd number of frames; clip at the largest valid odd size.
+        requested = max(3, 2 * round((sg_window_s * fps - 1) / 2) + 1)
+        available = len(height) if len(height) % 2 else len(height) - 1
+        window_length = min(requested, available)
 
     # 4. Tính vận tốc và gia tốc
     kinematics = extract_vertical_kinematics(
@@ -396,6 +404,11 @@ def PhysicsExtractor(
     acceleration = kinematics[
         "vertical_acceleration_m_s2"
     ]
+    peak_frames = max(1, int(np.ceil(peak_window_s * fps)))
+    peak_series = np.array([
+        np.max(np.abs(acceleration[max(0, i - peak_frames + 1):i + 1]))
+        for i in range(len(acceleration))
+    ])
 
     # 5. Tính góc thân
     theta = extract_ntu_torso_angle(joints)
@@ -419,7 +432,7 @@ def PhysicsExtractor(
         )
 
     # 7. Trả về kết quả
-    return {
+    result = {
         "h": height,
         "v_z": kinematics[
             "vertical_velocity_m_s"
@@ -427,6 +440,8 @@ def PhysicsExtractor(
         "a_peak": float(
             np.max(np.abs(acceleration))
         ),
+        "a_z": acceleration,
+        "a_peak_t": peak_series,
         "theta": theta,
         "T_ground": ground_duration,
         "com_m": com,
@@ -436,14 +451,28 @@ def PhysicsExtractor(
             "validated_on_real_data": False,
             "fps": float(fps),
             "sg_window_length": int(window_length),
+            "sg_window_s_requested": (
+                float(sg_window_s) if sg_window_s is not None else None
+            ),
+            "sg_window_s_effective": float(window_length / fps),
+            "peak_window_s_requested": float(peak_window_s),
+            "peak_window_frames": peak_frames,
             "sg_polyorder": int(polyorder),
             "h_thr_m": (
                 None if h_thr is None
                 else float(h_thr)
             ),
             "T_ground_status": ground_status,
-            "a_peak_window": "entire_input_sequence",
+            "a_peak_window": "entire_input_sequence_legacy_scalar",
+            "a_peak_t_window": "causal_trailing_window",
             "theta_unit": "rad",
             "ground_duration_unit": "s",
         },
     }
+    if tracking_state is not None:
+        from physics.ntu_quality import assess_ntu_tracking
+
+        result["tracking_quality"] = assess_ntu_tracking(joints, tracking_state)
+    else:
+        result["tracking_quality"] = None
+    return result

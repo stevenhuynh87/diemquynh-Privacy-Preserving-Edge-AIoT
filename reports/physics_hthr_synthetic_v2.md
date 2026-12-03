@@ -9,7 +9,9 @@ Planning Section 7.2 defines h(t) = COM_z(t) and T_ground as continuous
 time with h(t) < h_thr. The instructor asked for h_thr chosen from COM
 heights in several lying sample clips, with the selection method recorded.
 
-Input: reports/physics_lying_synthetic_clips_v2.npz. Each named pose is
+Input là các pose tổng hợp v2 local, chưa có trên main và chưa có script
+tái tạo, nên số liệu bên dưới chưa kiểm tra độc lập được từ repo.
+Each named pose is
 repeated for 30 frames. PhysicsExtractor was called at fps=30 with its
 existing NTU COM calculation. These synthetic poses do not establish
 the floor plane or tracking quality of real NTU skeletons.

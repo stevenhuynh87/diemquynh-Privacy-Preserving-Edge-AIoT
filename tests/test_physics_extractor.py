@@ -271,3 +271,81 @@ def test_full_extractor_height_reference_shift():
     np.testing.assert_allclose(
         shifted["T_ground"], original["T_ground"], atol=1e-10
     )
+
+
+@pytest.mark.parametrize("window", [5, 7])
+@pytest.mark.parametrize("noisy", [False, True])
+def test_free_fall_thirty_frames(window, noisy):
+    """30 samples: SG window shorter than trajectory, with fixed-seed noise."""
+    fps, g = 30, 9.81
+    t = np.arange(30) / fps
+    height = 5 - 0.5 * g * t**2
+    if noisy:
+        height += np.random.default_rng(2026).normal(0, 0.001, 30)
+    result = extract_vertical_kinematics(
+        height, fps, window_length=window, polyorder=2
+    )
+    # Noise is differentiated twice; these tolerances apply to this fixed
+    # synthetic noise amplitude and are not sensor calibration thresholds.
+    v_tol = 0.12 if noisy else 1e-8
+    a_tol = 2.5 if noisy else 1e-8
+    np.testing.assert_allclose(result["vertical_velocity_m_s"], -g*t,
+                               rtol=0, atol=v_tol)
+    np.testing.assert_allclose(result["vertical_acceleration_m_s2"], -g,
+                               rtol=0, atol=a_tol)
+
+
+@pytest.mark.parametrize("noisy", [False, True])
+def test_fall_then_abrupt_stop_peak_changes_with_sg_window(noisy):
+    """Synthetic impact: check finite derivatives and smoothing sensitivity."""
+    fps, g, n = 30, 9.81, 30
+    t = np.arange(n) / fps
+    impact = 15
+    h = 3 - 0.5 * g * np.minimum(t, t[impact])**2
+    if noisy:
+        h += np.random.default_rng(2026).normal(0, 0.001, n)
+    peaks = []
+    for window in (5, 7):
+        result = extract_vertical_kinematics(
+            h, fps, window_length=window, polyorder=2
+        )
+        assert np.isfinite(result["vertical_acceleration_m_s2"]).all()
+        peaks.append(result["a_peak_m_s2"])
+    assert peaks[0] > peaks[1] > g
+
+
+def test_peak_time_series_and_tracking_flags():
+    from physics.extractor import PhysicsExtractor
+
+    fps = 30
+    pose = np.zeros((30, 25, 3))
+    pose[:, 2, 2] = 1
+    pose[:, 3, 2] = 2
+    t = np.arange(30) / fps
+    pose[:, :, 2] += (3 - 0.5 * 9.81 * np.minimum(t, t[15])**2)[:, None]
+    states = np.full((30, 25), 2, dtype=np.int8)
+    states[15, 7] = 1
+    result = PhysicsExtractor(pose, fps, tracking_state=states,
+                              sg_window_s=7 / fps, peak_window_s=5 / fps)
+    assert result["metadata"]["sg_window_length"] == 7
+    assert result["metadata"]["peak_window_frames"] == 5
+    assert result["a_z"].shape == (30,)
+    assert result["a_peak_t"].shape == (30,)
+    for i in range(30):
+        assert result["a_peak_t"][i] == pytest.approx(
+            np.max(np.abs(result["a_z"][max(0, i-4):i+1]))
+        )
+    assert result["a_peak"] == pytest.approx(result["a_peak_t"].max())
+    assert not result["tracking_quality"]["com_all_tracked"][15]
+    assert result["tracking_quality"]["com_has_inferred"][15]
+    assert result["tracking_quality"]["com_all_tracked"][14]
+
+
+def test_tracking_invalid_shape_and_optional_none():
+    from physics.extractor import PhysicsExtractor
+
+    pose = np.zeros((5, 25, 3))
+    pose[:, 2, 2] = 1
+    assert PhysicsExtractor(pose, 10)["tracking_quality"] is None
+    with pytest.raises(ValueError, match="tracking_state"):
+        PhysicsExtractor(pose, 10, tracking_state=np.zeros((5, 24)))

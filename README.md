@@ -10,7 +10,8 @@ covers raw-frame reading and sensor checks.
 
 ### Completed
 - Implemented PhysicsExtractor and NTU physics/quality utilities.
-- Automated tests: 35/35 PASS.
+- Automated tests: see `reports/physics_extractor_verification.md` for
+  scoped commands; some integration tests require local datasets.
 - Performed real NTU skeleton tracking and physics audits.
 - Committed source code, tests, and reports to GitHub.
 

@@ -10,7 +10,12 @@ thực hiện push lên `main` (báo cáo ngưỡng: commit `3f98f16`).
 Winter ánh xạ xấp xỉ sang NTU, vận tốc/gia tốc Savitzky–Golay, góc thân và
 thời gian dưới ngưỡng. Test rơi tự do lý tưởng với 5 mẫu, 10 fps,
 SG cửa sổ 5 frame, đa thức bậc 2, so sánh `v_z=-gt`, `a_z=-g` và
-`a_peak=g` với `rtol=0`, `atol=1e-8`; toàn bộ 45 test trong repo đạt.
+`a_peak=g` với `rtol=0`, `atol=1e-8`. Trước bổ sung, 10 test
+trong `tests/test_physics_extractor.py` đạt khi thầy chạy lại;
+thầy báo toàn thư mục 38 pass, 5 lỗi do cần dữ liệu local.
+Sau bổ sung, kết quả test có lệnh chạy ở
+`reports/physics_extractor_verification.md`; không đồng nhất
+số lượng test Phần 1 với số lượng test toàn repo.
 Đa thức bậc hai lý tưởng không kiểm tra mức hạ đỉnh gia tốc do làm trơn
 trên dữ liệu ngã có nhiễu. `docs/physics_formulation.md`
 ghi hệ số, giả định và giới hạn. Đã chọn **ngưỡng thử 0,275 m** từ COM
@@ -25,6 +30,12 @@ mốc sàn từ một frame đứng là phép xấp xỉ do trợ lý đề xu�
 ngưỡng này trên skeleton NTU đã hiệu chuẩn sàn. `h_thr` trong hàm cần
 truyền tường minh; không áp dụng 0,275 m cho Camera Y gốc. Báo ngưỡng
 pilot để thầy xem sớm, không tuyên bố độ chính xác phát hiện ngã.
+
+Cập nhật sau nhận xét của thầy ngày 03/12: đã bổ sung test rơi 30 mẫu
+và va chạm với/không nhiễu; `a_z(t)`, `a_peak_t` theo cửa sổ trượt
+nhân quả và `tracking_quality` tùy chọn. Chi tiết giá trị đo, giới hạn
+và lệnh chạy ghi trong `reports/physics_extractor_verification.md`.
+`a_peak` chưa dùng để huấn luyện; `h_thr` chưa nghiệm thu.
 
 ## 2. Pilot E0 — đã chạy L2, còn giới hạn
 
