@@ -1,4 +1,4 @@
-﻿"""Measure five E0 clips through eval.latency.benchmark."""
+"""Measure five E0 clips through eval.latency.benchmark."""
 
 import argparse
 import json
@@ -72,7 +72,7 @@ def run(input_dir, scene_config, output_dir):
         "Assumed from RGB metadata; skeleton timestamps unverified"
     )
     result["radar_note"] = (
-        "L2 skeleton-line proxy; no RF propagation"
+        "L2 cylindrical surface r=0.05 m (pilot assumption); no RF"
     )
 
     (output_dir / "benchmark.json").write_text(
