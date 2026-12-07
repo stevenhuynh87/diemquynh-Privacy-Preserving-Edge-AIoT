@@ -93,7 +93,10 @@ def repeated_benchmark(input_dir, scene_config, output_dir, *, repeats=3):
     )
     summary = {
         "method": "One untimed full warm-up, followed by measured independent runs",
-        "scope": "L2 skeleton-line proxy; input read excluded from wall-time per frame",
+        "scope": (
+            "L2 assumed cylindrical surface around skeleton bones "
+            "(radius 0.05 m); input read excluded from wall-time per frame"
+        ),
         "cpu_time_scope": "Whole run including input read and compressed write",
         "ram_scope": "Process peak since launch including warm-up, cumulative across runs",
         "commit": commit.stdout.strip() if commit.returncode == 0 else None,

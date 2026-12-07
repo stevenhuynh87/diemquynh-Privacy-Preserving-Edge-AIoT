@@ -81,6 +81,7 @@ def test_repeated_benchmark_warms_up_and_keeps_three_runs(tmp_path):
     assert len(result["runs"]) == 3
     assert not (tmp_path / "output" / "_warmup").exists()
     assert result["commit"]
+    assert "cylindrical surface" in result["scope"]
     assert all(row["total_frames"] == 15 for row in result["runs"])
     assert all(row["total_output_bytes"] > 0 for row in result["runs"])
     assert all(row["process_peak_ram_mib_since_launch"] is not None
