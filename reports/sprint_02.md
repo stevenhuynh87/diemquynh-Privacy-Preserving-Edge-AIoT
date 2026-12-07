@@ -49,6 +49,11 @@ giá trị hữu hạn của cả năm NPZ: 379 frame, tổng 1.143.899 byte.
 Không có CUDA trên máy này nên VRAM không áp dụng. Theo Plan B của thầy,
 L2 là mức chính cho pilot máy hiện tại; RF-Genesis L1 chưa được benchmark.
 Chi tiết năm clip và ảnh xem nhanh nằm trong `pilot_benchmark.md`.
+Theo nhận xét mới nhất của thầy, đã chạy thêm một lượt warm-up và ba lượt
+đo L2: 1,044 / 1,014 / 1,030 ms/frame, trung vị 1,030 ms/frame;
+RAM đỉnh tiến trình từ lúc khởi chạy khoảng 197,8 MiB. Đây là số terminal
+người thực hiện cung cấp, chưa đọc JSON local; không dùng để dự toán
+renderer mesh hay khẳng định tốc độ L1. Chi tiết tại `pilot_benchmark.md`.
 
 `docs/e0_scenario_catalog.md` là danh mục **đề xuất** 8 kiểu ngã, 10 ADL,
 5 confounder. E0 mới có 5 clip thật và chưa cài confounder (để Sprint 3).

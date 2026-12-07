@@ -49,3 +49,41 @@ def test_benchmark_refuses_overwrite(tmp_path):
 def test_benchmark_requires_five_clips(tmp_path):
     with pytest.raises(ValueError, match="five clips"):
         benchmark(renderer, clips()[:4], {"offset": 2}, tmp_path)
+
+
+def test_repeated_benchmark_warms_up_and_keeps_three_runs(tmp_path):
+    import json
+
+    from sprint1_tools.benchmark_e0_repeated import repeated_benchmark
+    from sprint1_tools.run_e0_pilot import CLIPS
+
+    inputs = tmp_path / "inputs"
+    inputs.mkdir()
+    for name, _ in CLIPS:
+        joints = np.zeros((3, 25, 3), dtype=float)
+        joints[:, :, 0] = np.arange(25) / 100
+        joints[:, :, 1] = np.arange(25) / 100
+        np.savez_compressed(
+            inputs / f"{name}.npz", joints_camera_m=joints,
+            tracking_state=np.full((3, 25), 2),
+        )
+    scene = tmp_path / "scene.json"
+    scene.write_text(json.dumps({"scene": {
+        "fps_assumed_from_rgb_metadata": 30,
+        "x_bounds_m": [-1, 1], "y_bounds_m": [-1, 1],
+        "sensor_origin_camera_xyz_m": [0, 0, 0],
+        "thermal_background_arbitrary": 22,
+        "thermal_person_arbitrary": 30,
+        "thermal_noise_std_arbitrary": 0.2,
+    }}), encoding="utf-8")
+
+    result = repeated_benchmark(inputs, scene, tmp_path / "output")
+    assert len(result["runs"]) == 3
+    assert not (tmp_path / "output" / "_warmup").exists()
+    assert result["commit"]
+    assert all(row["total_frames"] == 15 for row in result["runs"])
+    assert all(row["total_output_bytes"] > 0 for row in result["runs"])
+    assert all(row["process_peak_ram_mib_since_launch"] is not None
+               for row in result["runs"])
+    for i in range(1, 4):
+        assert len(list((tmp_path / "output" / f"run_{i:02d}").glob("*.npz"))) == 5

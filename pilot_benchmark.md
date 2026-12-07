@@ -1,4 +1,4 @@
-# E0 pilot benchmark — bản đo L2 đầu tiên
+# E0 pilot benchmark — proxy L2
 
 Trạng thái: **đã chạy thermal bản thô và RadarSimL2 trên 5 clip × 1 cảnh**.
 **Chọn L2 làm mức radar chính của pilot trên máy hiện tại; L1 chưa chạy, GPU/VRAM không áp dụng.**
@@ -43,6 +43,29 @@ Dùng **RadarSimL2 làm mức chính trên máy hiện tại**, theo Plan B tron
 
 Đây là **benchmark hiệu năng mô phỏng thô**, không chứng minh chất lượng phát hiện ngã, độ trung thực ảnh nhiệt/radar hoặc mục tiêu độ trễ báo động 1,5 s.
 
+### Quy trình đo lặp theo nhận xét của thầy
+
+Sau khi có thư mục chứa năm NPZ đầu vào và `config.json` của lần pilot,
+chạy từ gốc repo trên đúng máy cần báo cáo:
+
+```powershell
+python -m sprint1_tools.benchmark_e0_repeated `
+  --input-dir $dataset `
+  --scene-config .\reports\e0_pilot_l2_run1\config.json `
+  --output-dir .\reports\e0_pilot_l2_repeated
+```
+
+Lệnh thực hiện một lượt warm-up không tính số đo rồi ba lượt độc lập,
+mỗi lượt gồm đúng năm clip và một cảnh; lưu năm NPZ cùng `benchmark.json`
+trong `run_01` đến `run_03` và bảng `repeated_benchmark.json`.
+Thời gian wall ms/frame từ `eval.latency.benchmark` gồm render và ghi NPZ,
+không gồm đọc đầu vào; CPU time của mỗi lượt có gồm đọc đầu vào.
+RAM là **đỉnh working set của tiến trình kể từ khi khởi chạy** trên Windows,
+bao gồm warm-up và cộng dồn qua các lượt; không phải RAM riêng từng clip.
+Bảng còn ghi commit, Python, hệ điều hành, tên CPU nếu hệ điều hành cung cấp,
+và trạng thái CUDA; không đo công suất CPU hoặc chi phí renderer mesh.
+Không dùng số từ dữ liệu test tổng hợp để báo cáo kết quả năm clip NTU.
+
 ## Lần đo 2 — eval.latency.benchmark
 
 Cùng năm clip và cảnh của lần 1. Đọc NPZ đầu vào trước khi tính giờ; mỗi clip đo một lượt lạnh. Thời gian dưới đây gộp tạo thermal, RadarSimL2 và ghi NPZ nén.
@@ -56,3 +79,36 @@ Cùng năm clip và cảnh của lần 1. Đọc NPZ đầu vào trước khi t�
 | S001C001P008R001A009 | 63 | 0,873 | 190461 |
 
 Tổng 379 frame; trung bình có trọng số do benchmark báo cáo: 0,937 ms/frame. Năm NPZ cộng 1.143.899 bytes, trùng dung lượng lần 1. CUDA không khả dụng nên peak CUDA VRAM là null (không đo được), không phải 0 MiB. Không suy ra độ biến thiên, độ trung thực cảm biến hoặc độ trễ báo động từ một lượt đo.
+
+## Lần đo lặp — một warm-up, ba lượt trên năm clip NTU
+
+Người thực hiện chạy `sprint1_tools.benchmark_e0_repeated` trên máy Windows
+với năm NPZ NTU và cùng `config.json` của E0, sau đó cung cấp output
+terminal ngày 07/12/2026. Bảng dưới đây chép từ output đó; chưa trực tiếp
+đọc `reports/e0_pilot_l2_repeated_run2/repeated_benchmark.json` trên máy
+người thực hiện. Lần chạy trước (`run1`) cho thời gian trung vị 1,011
+ms/frame nhưng đo RAM thất bại (`None`), vì vậy chỉ dùng `run2` để báo RAM.
+
+| Lượt đo | Wall ms/frame, gồm ghi NPZ | CPU time toàn lượt (s) | RAM đỉnh tiến trình từ lúc khởi chạy (MiB) |
+|---|---:|---:|---:|
+| 1 | 1,044 | 0,406 | 197,797 |
+| 2 | 1,014 | 0,391 | 197,813 |
+| 3 | 1,030 | 0,391 | 197,836 |
+
+Trung vị wall time do chương trình báo: **1,029932982 ms/frame** (làm
+tròn **1,030 ms/frame**). Thời gian wall của `eval.latency.benchmark`
+không tính đọc đầu vào; CPU time của wrapper có tính đọc đầu vào. RAM là
+**peak working set của cả tiến trình**, bao gồm warm-up và mọi lượt đã
+chạy, nên không thể lấy chênh lệch giữa các hàng để kết luận RAM từng
+lượt. Đây vẫn là thermal thô + radar L2 từ đường khớp; **không** dùng
+1,030 ms/frame làm dự toán cho 500 clip mesh của Sprint 3.
+
+Theo trường `commit` và `python` người thực hiện đọc từ JSON local,
+phép đo dùng commit `649c5c032b181ecbd8f0fa2964d3fb3bb7a3f6e0`
+và Python 3.11.7. JSON local báo `platform=Windows-10-10.0.26300-SP0`
+và `cpu_model=Intel64 Family 6 Model 166 Stepping 1, GenuineIntel`;
+chuỗi này chưa xác định tên thương mại của CPU. Commit trên là commit
+**trước khi** đưa script benchmark và báo cáo đo lặp lên `main`;
+script đang là thay đổi local khi đo. Kích thước NPZ từng lượt chưa được
+đối chiếu với JSON. Không gán cấu hình GPU hoặc số VRAM; L1 (RF-Genesis)
+chưa có phép thử trên GPU trường.
