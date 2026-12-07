@@ -53,7 +53,16 @@ Theo nhận xét mới nhất của thầy, đã chạy thêm một lượt warm
 đo L2: 1,044 / 1,014 / 1,030 ms/frame, trung vị 1,030 ms/frame;
 RAM đỉnh tiến trình từ lúc khởi chạy khoảng 197,8 MiB. Đây là số terminal
 người thực hiện cung cấp, chưa đọc JSON local; không dùng để dự toán
-renderer mesh hay khẳng định tốc độ L1. Chi tiết tại `pilot_benchmark.md`.
+renderer mesh hay khẳng định tốc độ L1. Diff local gửi sau đó cho thấy L2 lấy điểm trên các vòng trụ quanh
+đoạn khớp, bán kính giả định 0,05 m; chưa có snapshot mã tại thời điểm
+đo nên không xác nhận tuyệt đối biến thể đã chạy. Chi tiết tại
+`pilot_benchmark.md`.
+
+Sau đó đã chạy lại trên commit mã `029ead1` với nhãn hình trụ đúng:
+1,314 / 1,410 / 1,380 ms/frame, trung vị 1,380 ms/frame; mỗi lượt
+379 frame, năm NPZ tổng 2.252.522 byte. Đây là kết quả đo mới nhất
+trên máy local; config có SHA-256 và kiểm tra JSON/NPZ ghi chi tiết
+trong `pilot_benchmark.md`. L1 GPU trường chưa chạy.
 
 `docs/e0_scenario_catalog.md` là danh mục **đề xuất** 8 kiểu ngã, 10 ADL,
 5 confounder. E0 mới có 5 clip thật và chưa cài confounder (để Sprint 3).
@@ -77,3 +86,10 @@ cho lần chạy E0 proxy; FPS 30 của NTU chỉ giả định từ metadata RG
 4. Kiểm kê lit matrix ≥40 bài và các bài thầy chỉ định; chuẩn bị demo
    30 phút sau khi phần 1–3 đủ bằng chứng. Sprint 1 còn các việc trong
    issue S01 trước khi qua gate Research & Novelty.
+
+Kế hoạch theo từng mục nhận xét mới nhất của thầy và bằng chứng trên
+main: `reports/advisor_followup_plan.md`. Mục 4 đã có bảng nguồn/ngưỡng;
+mục 6 đã có hàm chuyển tọa độ riêng nhưng chưa ước lượng sàn theo setup.
+Không đánh dấu hai mục này hoàn thành. Kiểm kê workbook trên main
+`9587035` có 29 dòng bài (hàng 3–31), khác số 30 thầy ghi ở lần nhận xét;
+cần bổ sung ít nhất 11 bài hợp lệ nếu dùng chính bản này làm mốc.

@@ -353,8 +353,9 @@ def PhysicsExtractor(
 
     Quy ước triển khai do trợ lý đề xuất:
     - polyorder mặc định bằng 2.
-    - window_length mặc định tối đa 7 frame,
-      là số lẻ và không vượt số frame đầu vào.
+    - sg_window_s mặc định 0,25 s; đổi sang số frame lẻ gần nhất
+      theo fps và giới hạn theo độ dài chuỗi.
+    - window_length tường minh ghi đè cấu hình theo giây.
     - h_thr=None nếu chưa cấu hình ngưỡng.
     - Nếu h_thr=None thì T_ground=None.
     - h_thr phải cùng hệ tọa độ và mốc độ cao

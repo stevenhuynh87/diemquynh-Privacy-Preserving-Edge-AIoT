@@ -100,8 +100,9 @@ tròn **1,030 ms/frame**). Thời gian wall của `eval.latency.benchmark`
 không tính đọc đầu vào; CPU time của wrapper có tính đọc đầu vào. RAM là
 **peak working set của cả tiến trình**, bao gồm warm-up và mọi lượt đã
 chạy, nên không thể lấy chênh lệch giữa các hàng để kết luận RAM từng
-lượt. Đây vẫn là thermal thô + radar L2 từ đường khớp; **không** dùng
-1,030 ms/frame làm dự toán cho 500 clip mesh của Sprint 3.
+lượt. Lần đo dùng mã local chưa được đóng băng đầy đủ (xem dưới);
+chưa xác nhận biến thể L2 được chạy. **Không** dùng 1,030 ms/frame
+làm dự toán cho 500 clip mesh của Sprint 3.
 
 Theo trường `commit` và `python` người thực hiện đọc từ JSON local,
 phép đo dùng commit `649c5c032b181ecbd8f0fa2964d3fb3bb7a3f6e0`
@@ -112,3 +113,67 @@ chuỗi này chưa xác định tên thương mại của CPU. Commit trên là 
 script đang là thay đổi local khi đo. Kích thước NPZ từng lượt chưa được
 đối chiếu với JSON. Không gán cấu hình GPU hoặc số VRAM; L1 (RF-Genesis)
 chưa có phép thử trên GPU trường.
+
+### Bổ sung đối chiếu mã nguồn ngày 07/12/2026
+
+Sau commit `9587035`, git status người thực hiện gửi vẫn có thay đổi local
+ở `sim/radar_sim.py`, `sprint1_tools/benchmark_e0_latency.py`,
+`tests/test_radar_sim.py` và `requirements.txt`. Diff `sim/radar_sim.py` và `sprint1_tools/benchmark_e0_latency.py`
+người thực hiện gửi cho thấy bản local tạo vòng điểm trên bề mặt trụ
+quanh các đoạn khớp (mặc định bán kính **0,05 m**, 3 điểm dọc đoạn,
+4 điểm mỗi vòng) rồi tính vận tốc Doppler hướng tâm; script gọi
+benchmark mô tả là `L2 cylindrical surface`. Bán kính, số điểm và
+biểu diễn trụ là **giả định pilot do trợ lý đề xuất**, không phải bề
+mặt mesh SMPL, kích thước giải phẫu được xác thực hay mô phỏng RF.
+Không có snapshot diff tại thời điểm chạy, nên chưa thể xác nhận
+chính xác commit `649c5c0` cộng những sửa đổi local nào đã tạo ra
+số 1,030 ms/frame. JSON gắn commit HEAD nhưng không ghi diff local.
+
+Số đo terminal ở trên được giữ như kết quả local. Việc còn thiếu theo
+mục 7 của thầy: lưu cấu hình, diff local và JSON số đo, rồi chạy lại
+trên phiên bản mã đã xác định để gắn kết quả
+với commit tái lập được. Không commit hàng loạt dữ liệu hoặc thay đổi
+local chưa xem. Đây là bước kiểm chứng nguồn gốc số đo, không phải
+một yêu cầu mô hình mới.
+
+## Lần đo L2 hình trụ — commit mã đã xác định
+
+Ngày 07/12/2026, người thực hiện chạy một warm-up và ba lượt đo mới
+trên mã `029ead1424b6bee91f0e4a51866519205b8c1262`. Trước khi chạy,
+đã kiểm tra `git diff` rỗng đối với ba file mã mô phỏng/benchmark; JSON
+sau khi chạy ghi đúng commit đó và `scope` là L2 surface trụ giả định
+bán kính 0,05 m. Test `tests/test_latency.py` và `tests/test_radar_sim.py`
+đạt **8 passed**. Đây là proxy điểm trên vòng trụ quanh đoạn khớp,
+không phải mesh SMPL, cấu hình radar IWR6843 hoặc sóng RF.
+
+Input: cùng thư mục năm `joints_camera_m` NTU dùng cho E0 và
+`reports/e0_pilot_l2_run1/config.json` local. SHA-256 của config theo
+lệnh `Get-FileHash` trên máy chạy:
+`A774D8A787F66DE9670D22F43E8907F6D0FF6739C15B13A72E9DA270E243BD5C`.
+Config và NPZ nguồn chưa được lưu trên main; hash chỉ nhận diện file
+config đã dùng, chưa chứng minh nội dung/config hoặc hash dữ liệu đầu vào.
+Thư mục kết quả local:
+`reports/e0_pilot_l2_cylinder_029ead1_run1/`.
+
+| Lượt | Wall ms/frame gồm ghi NPZ | CPU toàn lượt (s) | Peak process RAM từ khi mở tiến trình (MiB) | Frame | Tổng 5 NPZ (byte) |
+|---|---:|---:|---:|---:|---:|
+| 1 | 1,314 | 0,500 | 197,887 | 379 | 2.252.522 |
+| 2 | 1,410 | 0,547 | 197,902 | 379 | 2.252.522 |
+| 3 | 1,380 | 0,516 | 197,926 | 379 | 2.252.522 |
+
+JSON local báo trung vị chính xác `1.3804556728195703` ms/frame,
+làm tròn **1,380 ms/frame**. Người thực hiện dùng PowerShell kiểm tra
+`commit` khớp HEAD, `scope` chứa `cylindrical surface`; trong cả ba
+thư mục `run_01`–`run_03` đều có đúng năm NPZ, tổng byte trên đĩa khớp
+`total_output_bytes`, `total_frames=379`. Đây là xác nhận cấu trúc và
+kích thước output; bản báo cáo này chưa đọc trực tiếp giá trị pixel
+hoặc tọa độ điểm trong từng NPZ trên máy người chạy.
+
+Wall time dùng `perf_counter` bao gồm render và ghi nén, loại thời gian
+đọc đầu vào; CPU time tính cả đọc input. RAM là đỉnh working set cộng
+dồn của tiến trình, bao gồm warm-up; không diễn giải ba giá trị là RAM
+riêng từng lượt. Trên máy này CUDA không khả dụng theo probe E0 trước;
+không có số VRAM GPU trường hoặc kết quả L1. Lần chạy cũ 1,030 ms/frame
+mang mã radar local chưa được đóng băng, giữ là lịch sử; **không so sánh
+hai lần như thí nghiệm kiểm soát chỉ một biến**. Số mới cũng chưa dùng để
+ngoại suy 500 clip mesh.
