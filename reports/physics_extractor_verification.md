@@ -17,8 +17,7 @@ Chạy `python -m pytest -q tests/` ở môi trường hiện tại: **46 passed
 1 failed, 4 errors**. Năm trường hợp còn lại cần thư mục Taramasco
 `data/Taramasco/dataset` chưa có trong bản clone này. Lệnh `python -m
 pytest -q` còn thu thập `sprint1_tools/evaluate_thermal_test.py` và lỗi
-do môi trường này không cài `torch`. Số 38 pass / 5 lỗi là lần chạy
-trước trên máy thầy, không phải kết quả của bản code sau thay đổi này.
+do môi trường này không cài `torch`. Số 38 pass / 5 lỗi là kết quả thầy nêu trong nhận xét. Đây là số liệu được trích từ nhận xét, không phải kết quả tái chạy để kiểm chứng phiên bản code hiện tại.
 
 ## Test động học: dữ liệu tổng hợp, seed 2026
 

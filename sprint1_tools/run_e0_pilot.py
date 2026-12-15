@@ -82,7 +82,7 @@ def run(input_dir, output_dir, *, fps=30.0):
     (output_dir / "config.json").write_text(
         json.dumps({"scene": scene, "measurement": "one cold run per clip; read excluded; "
                     "thermal, L2 and compressed write separately timed",
-                    "limitations": ["camera X/Y orthographic skeleton-line proxy",
+                    "limitations": ["camera X/Y orthographic thermal proxy; radar L2 assumed cylindrical bone surfaces (radius 0.05 m)",
                                     "not calibrated thermal or RF radar",
                                     "no tracking-state filtering",
                                     "skeleton sampling interval assumed from RGB metadata",

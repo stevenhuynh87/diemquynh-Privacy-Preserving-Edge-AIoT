@@ -355,7 +355,7 @@ Chưa chứng minh:
 - [ ] Gửi code và kết quả cho thầy xem.
 - [ ] Nhận phản hồi/thẩm định của thầy.
 
-Không đánh dấu hoàn thành Phần 1 chỉ từ kết quả 9 test passed.
+Không đánh dấu hoàn thành Phần 1 chỉ dựa vào kết quả các test tổng hợp; cần đối chiếu đầy đủ các yêu cầu trong nhận xét của thầy.
 
 ## 8. My understanding of Section 3.1
 
