@@ -147,11 +147,11 @@ bán kính 0,05 m. Test `tests/test_latency.py` và `tests/test_radar_sim.py`
 không phải mesh SMPL, cấu hình radar IWR6843 hoặc sóng RF.
 
 Input: cùng thư mục năm `joints_camera_m` NTU dùng cho E0 và
-`reports/e0_pilot_l2_run1/config.json` local. SHA-256 của config theo
+`reports/e0_pilot_l2_run1/config.json` đã lưu trên main. SHA-256 của config theo
 lệnh `Get-FileHash` trên máy chạy:
 `A774D8A787F66DE9670D22F43E8907F6D0FF6739C15B13A72E9DA270E243BD5C`.
-Config và NPZ nguồn chưa được lưu trên main; hash chỉ nhận diện file
-config đã dùng, chưa chứng minh nội dung/config hoặc hash dữ liệu đầu vào.
+NPZ nguồn chưa được lưu trên main; hash chỉ nhận diện file
+config đã dùng; chưa có hash dữ liệu đầu vào.
 Thư mục kết quả local:
 `reports/e0_pilot_l2_cylinder_029ead1_run1/`.
 

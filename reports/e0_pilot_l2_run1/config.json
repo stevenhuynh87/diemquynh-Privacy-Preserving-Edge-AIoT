@@ -1,0 +1,29 @@
+{
+  "scene": {
+    "x_bounds_m": [
+      -1.1196665000000001,
+      0.8069512000000001
+    ],
+    "y_bounds_m": [
+      -1.138991,
+      1.0440115
+    ],
+    "sensor_origin_camera_xyz_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "thermal_background_arbitrary": 22.0,
+    "thermal_person_arbitrary": 30.0,
+    "thermal_noise_std_arbitrary": 0.2,
+    "fps_assumed_from_rgb_metadata": 30.0
+  },
+  "measurement": "one cold run per clip; read excluded; thermal, L2 and compressed write separately timed",
+  "limitations": [
+    "camera X/Y orthographic skeleton-line proxy",
+    "not calibrated thermal or RF radar",
+    "no tracking-state filtering",
+    "skeleton sampling interval assumed from RGB metadata",
+    "L1 and GPU VRAM unmeasured"
+  ]
+}
