@@ -1,0 +1,42 @@
+{
+  "method": "One untimed full warm-up, followed by measured independent runs",
+  "scope": "L2 assumed cylindrical surface around skeleton bones (radius 0.05 m); input read excluded from wall-time per frame",
+  "cpu_time_scope": "Whole run including input read and compressed write",
+  "ram_scope": "Process peak since launch including warm-up, cumulative across runs",
+  "commit": "029ead1424b6bee91f0e4a51866519205b8c1262",
+  "python": "3.11.7",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "cpu_model": "Intel64 Family 6 Model 166 Stepping 1, GenuineIntel",
+  "input_dir": "C:\\Q\\NCKH\\Privacy-Preserving Edge AIoT Fall Detection via Cross-Modal Knowledge Distillation from RGB to Low-Resolution\\phykd_datasets\\NTU_RGBD_120\\physics_samples",
+  "scene_config": "reports\\e0_pilot_l2_run1\\config.json",
+  "runs": [
+    {
+      "run": 1,
+      "weighted_ms_per_frame_including_write": 1.3140994720013521,
+      "cpu_seconds_including_input_and_write": 0.5,
+      "process_peak_ram_mib_since_launch": 197.88671875,
+      "total_frames": 379,
+      "total_output_bytes": 2252522,
+      "cuda_available": false
+    },
+    {
+      "run": 2,
+      "weighted_ms_per_frame_including_write": 1.4104525064730078,
+      "cpu_seconds_including_input_and_write": 0.546875,
+      "process_peak_ram_mib_since_launch": 197.90234375,
+      "total_frames": 379,
+      "total_output_bytes": 2252522,
+      "cuda_available": false
+    },
+    {
+      "run": 3,
+      "weighted_ms_per_frame_including_write": 1.3804556728195703,
+      "cpu_seconds_including_input_and_write": 0.515625,
+      "process_peak_ram_mib_since_launch": 197.92578125,
+      "total_frames": 379,
+      "total_output_bytes": 2252522,
+      "cuda_available": false
+    }
+  ],
+  "median_weighted_ms_per_frame": 1.3804556728195703
+}
