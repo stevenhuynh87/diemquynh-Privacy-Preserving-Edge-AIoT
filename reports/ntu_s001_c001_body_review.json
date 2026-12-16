@@ -1,0 +1,72 @@
+{
+  "scope": "S001 C001; five clips with two body tracks",
+  "method": "Visual comparison of RGB and color-coordinate joint overlays",
+  "frame_numbering": "1-based",
+  "limitations": [
+    "Only the listed frames were visually reviewed.",
+    "Body correspondence does not validate joint accuracy.",
+    "No lying intervals or floor plane established."
+  ],
+  "clips": [
+    {
+      "clip": "S001C001P003R002A043",
+      "actor_body_id": "72057594037937612",
+      "other_body_id": "72057594037937645",
+      "reviewed_frames": [
+        1,
+        45,
+        88
+      ],
+      "observation": "Actor track overlays the visible performer; other track overlays furniture at reviewed frames.",
+      "preview_relative_to_dataset_root": "rgb_review/S001C001P003R002A043_body_identity.png"
+    },
+    {
+      "clip": "S001C001P005R002A043",
+      "actor_body_id": "72057594037941313",
+      "other_body_id": "72057594037941404",
+      "reviewed_frames": [
+        1,
+        38,
+        74
+      ],
+      "observation": "Actor track overlays the visible performer; other track overlays furniture at reviewed frames.",
+      "preview_relative_to_dataset_root": "rgb_review/S001C001P005R002A043_body_identity.png"
+    },
+    {
+      "clip": "S001C001P006R002A043",
+      "actor_body_id": "72057594037942999",
+      "other_body_id": "72057594037943023",
+      "reviewed_frames": [
+        1,
+        31,
+        60
+      ],
+      "observation": "Actor track overlays the visible performer; other track overlays furniture at reviewed frames.",
+      "preview_relative_to_dataset_root": "rgb_review/S001C001P006R002A043_body_identity.png"
+    },
+    {
+      "clip": "S001C001P007R002A043",
+      "actor_body_id": "72057594037944871",
+      "other_body_id": "72057594037944925",
+      "reviewed_frames": [
+        1,
+        31,
+        60
+      ],
+      "observation": "Actor track overlays the visible performer; other track overlays furniture at reviewed frames.",
+      "preview_relative_to_dataset_root": "rgb_review/S001C001P007R002A043_body_identity.png"
+    },
+    {
+      "clip": "S001C001P008R001A043",
+      "actor_body_id": "72057594037945234",
+      "other_body_id": "72057594037945240",
+      "reviewed_frames": [
+        1,
+        32,
+        63
+      ],
+      "observation": "Actor track overlays the visible performer; other track overlays furniture at reviewed frames.",
+      "preview_relative_to_dataset_root": "rgb_review/S001C001P008R001A043_body_identity.png"
+    }
+  ]
+}
