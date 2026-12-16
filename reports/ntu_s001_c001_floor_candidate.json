@@ -1,0 +1,49 @@
+{
+  "status": "exploratory_foot_joint_plane_candidate",
+  "setup": "S001",
+  "camera": "C001",
+  "calibration_subjects": [
+    "001",
+    "002",
+    "003",
+    "004"
+  ],
+  "evaluation_subjects": [
+    "005",
+    "006",
+    "007",
+    "008"
+  ],
+  "split_origin": "Assistant-proposed fixed subject split",
+  "source_csv": "s001_c001_adl_tracked_feet.csv",
+  "source_sha256": "c4b1c17c1e088bd15b6903a4d23768b68457315c6c1045f6bb1d65c00ee35f61",
+  "input_actions": [
+    "A006",
+    "A008",
+    "A009"
+  ],
+  "joint_ids": [
+    16,
+    20
+  ],
+  "tracking_state_required": 2,
+  "raw_samples_used": 3468,
+  "clip_foot_medians_used": 48,
+  "method": "OLS Y=aX+bZ+c on coordinate-wise clip-foot medians",
+  "floor_normal_camera": [
+    0.007377991671390483,
+    0.9697205548198423,
+    -0.24410573692314955
+  ],
+  "floor_offset_m": 1.4475689601821595,
+  "plane_equation": "normal dot camera_xyz + offset = 0",
+  "median_abs_residual_m": 0.012616681144995812,
+  "p95_abs_residual_m": 0.03281804048046106,
+  "limitations": [
+    "Foot joints are not independently measured floor-contact points.",
+    "Tracking state 2 does not guarantee correct joint positions.",
+    "All eight subjects were inspected during exploratory diagnostics.",
+    "This plane is not yet validated as the physical floor.",
+    "No h_thr has been selected."
+  ]
+}

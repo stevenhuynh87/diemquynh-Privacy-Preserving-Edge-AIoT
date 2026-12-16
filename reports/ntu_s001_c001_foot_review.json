@@ -1,0 +1,38 @@
+{
+  "clip": "S001C001P007R002A006",
+  "frame_numbering": "1-based",
+  "method": "Visual review of RGB with skeleton color-coordinate overlays",
+  "reviewed_frames": [
+    48,
+    62,
+    63,
+    64,
+    65,
+    66
+  ],
+  "findings": [
+    {
+      "joint_id": 20,
+      "joint_name": "FootRight",
+      "frames": [
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "reported_tracking_state": 2,
+      "observation": "Projected joint lies near the knee rather than the visible foot in all five reviewed frames.",
+      "floor_candidate_assessment": "Do not use these five joint samples as floor-contact evidence."
+    }
+  ],
+  "unresolved": [
+    "Cause of the joint/projection mismatch is not established.",
+    "Frame 48 has no definitive joint-position assessment.",
+    "Other frames have not been visually verified by this review.",
+    "The fitted foot-joint plane is not an independently measured floor."
+  ],
+  "preview_relative_to_dataset_root": "rgb_review/S001C001P007R002A006_feet_review.png",
+  "raw_data_modified": false,
+  "exclusions_applied": false
+}
