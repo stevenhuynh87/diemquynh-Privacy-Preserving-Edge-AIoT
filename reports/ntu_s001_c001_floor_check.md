@@ -27,3 +27,19 @@ Dữ liệu gốc không thay đổi.
 
 Các khoảng cách trên đo độ lệch của khớp chân so với mặt phẳng ứng viên.
 Chưa có phép đo sàn độc lập; chưa chọn h_thr.
+### Kiểm tra tập dùng để ước lượng mặt phẳng
+
+Từ CSV nguồn đã đối chiếu SHA-256, chỉ dùng P001–P004, hai khớp chân
+(ID 16, 20) có tracking state 2: 3.468 mẫu, 48 trung vị clip–bàn chân.
+Fit lại theo phương pháp ghi trong JSON tái tạo được pháp tuyến và offset
+đã lưu (rtol=0, atol=1e-9). P005–P008 không cần dùng để tái tạo mặt
+phẳng; nhóm này đã được xem trong bước thăm dò. Phép kiểm tra xác nhận
+khả năng tái tạo, chưa xác nhận độ chính xác so với sàn vật lý.
+
+### Nguồn gốc kết quả chuẩn hóa COM
+
+Kết quả 64 clip, 4.857 frame được tạo trước khi thay giao diện dòng lệnh.
+SHA-256 script trong metadata của lần chạy: `03a67633871942925b2bc5f5828957a8329f848ab039396825a6657f6741da4d`.
+SHA-256 script đo trên máy sau khi thay: `dfcfd604a9ce2ddd64aae73c560e46153ab00d4c746221a9b11c55868d0024de`.
+Bản mới đã kiểm tra `--help`; chưa dùng bản mới để tái tạo hai CSV.
+Chưa chọn h_thr.
