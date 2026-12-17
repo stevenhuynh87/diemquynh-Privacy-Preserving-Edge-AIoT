@@ -41,5 +41,7 @@ khả năng tái tạo, chưa xác nhận độ chính xác so với sàn vật 
 Kết quả 64 clip, 4.857 frame được tạo trước khi thay giao diện dòng lệnh.
 SHA-256 script trong metadata của lần chạy: `03a67633871942925b2bc5f5828957a8329f848ab039396825a6657f6741da4d`.
 SHA-256 script đo trên máy sau khi thay: `dfcfd604a9ce2ddd64aae73c560e46153ab00d4c746221a9b11c55868d0024de`.
-Bản mới đã kiểm tra `--help`; chưa dùng bản mới để tái tạo hai CSV.
+Trước lần tái chạy ngày 17/12/2026, bản mới chỉ được kiểm tra bằng --help
 Chưa chọn h_thr.
+
+Ngày 17/12/2026, đã chạy lại sprint1_tools/normalize_ntu_com.py trên 64 clip S001/C001 (4.857 frame), ghi vào thư mục riêng reports/ntu_s001_c001_normalized_com_recheck/. SHA-256 của frames.csv và clip_summary.csv lần lượt trùng với hai file tương ứng của lần chạy trước. Kết quả này xác nhận khả năng tái tạo hai CSV; chưa xác nhận độ chính xác của mặt sàn hay ngưỡng h_thr.
