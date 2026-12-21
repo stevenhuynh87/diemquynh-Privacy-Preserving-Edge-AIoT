@@ -45,3 +45,29 @@ Trước lần tái chạy ngày 17/12/2026, bản mới chỉ được kiểm t
 Chưa chọn h_thr.
 
 Ngày 17/12/2026, đã chạy lại sprint1_tools/normalize_ntu_com.py trên 64 clip S001/C001 (4.857 frame), ghi vào thư mục riêng reports/ntu_s001_c001_normalized_com_recheck/. SHA-256 của frames.csv và clip_summary.csv lần lượt trùng với hai file tương ứng của lần chạy trước. Kết quả này xác nhận khả năng tái tạo hai CSV; chưa xác nhận độ chính xác của mặt sàn hay ngưỡng h_thr.
+
+### COM reproduction evidence
+
+Source: normalized COM recheck metadata and byte-level file verification.
+
+- Clips: 64
+- Frames: 4857
+- Script SHA-256: `dfcfd604a9ce2ddd64aae73c560e46153ab00d4c746221a9b11c55868d0024de`
+- Extractor SHA-256: `1a2c2f02c3d65cd6ed6a3d9562f0cd923f0d22086663fd947790b3111130a2e2`
+- frames.csv SHA-256: `5dfd8aace353ef94e24823ce1973ff8b4acfa79c2442c9c798c6c52d4ef4f3e7`
+- clip_summary.csv SHA-256: `b7876127693e556df67ab3509463d835e7757f491af5a6aac78c34ed1e8a3c8c`
+- Both CSV hashes match the previous run.
+- Output: `reports/ntu_s001_c001_normalized_com_recheck/`
+
+Command recovered from PowerShell history:
+
+```powershell
+python -u -m sprint1_tools.normalize_ntu_com --archive "$archive" --reports-dir reports --output-dir "$new"
+```
+
+The archive variable refers to the local NTU skeleton ZIP.
+The new variable refers to the recheck output directory.
+Use a fresh output directory when reproducing.
+
+This check establishes CSV reproducibility only.
+It does not validate physical floor accuracy or establish h_thr.
