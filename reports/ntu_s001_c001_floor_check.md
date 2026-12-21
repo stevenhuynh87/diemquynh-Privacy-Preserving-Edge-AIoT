@@ -71,3 +71,46 @@ Use a fresh output directory when reproducing.
 
 This check establishes CSV reproducibility only.
 It does not validate physical floor accuracy or establish h_thr.
+
+
+### P006 RGB verification
+
+Method: RGB visual review and signed plane residual.
+Review origin: Assistant inspection of four user-provided RGB overlays.
+Reviewed samples: 4.
+
+| Clip | Frame | Joint | State | Signed residual (mm) | Posture |
+|---|---:|---|---:|---:|---|
+| S001C001P006R001A008 | 4 | FootRight | 2 | -47.481 | Standing |
+| S001C001P006R001A008 | 46 | FootRight | 2 | -71.273 | Seated |
+| S001C001P006R001A009 | 2 | FootRight | 2 | -66.664 | Seated |
+| S001C001P006R001A009 | 5 | FootRight | 2 | -48.594 | Seated |
+
+**Visual observations:**
+
+- Projected J20 lies in the visible shoe region. No gross knee-region displacement observed.
+
+**Limitations:**
+
+- Visual review is qualitative.
+- RGB overlay does not validate 3D joint accuracy.
+- Anatomical left-right identity is not independently verified.
+- RGB and skeleton temporal synchronization is not independently validated.
+- Foot joints are not measured floor-contact points.
+- Candidate plane is not an independently measured floor.
+- Cause of the negative residuals remains unresolved.
+- Only four selected samples were visually reviewed.
+
+**Decisions:**
+
+- Raw data modified: False
+- Exclusions applied: False
+- Floor refitting performed: False
+- Threshold selected: False
+
+**Evidence:**
+
+- Review: `reports/ntu_s001_c001_p006_foot_review.json`
+- Residuals: `reports/ntu_s001_c001_p006_foot_residuals.csv`
+- Review SHA-256: `08a11efbdf59c7e3600993b460878e29efc03457aaafa54898f0723ef8926f9d`
+- RGB overlays retained locally; hashes recorded in the review JSON.
