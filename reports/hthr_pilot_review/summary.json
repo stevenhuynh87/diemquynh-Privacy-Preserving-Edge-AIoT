@@ -1,0 +1,180 @@
+{
+  "max_lying": 0.15574369384569264,
+  "min_adl": 0.6161007930469261,
+  "candidate_ratio": 0.3859222434463094,
+  "min_sitting_margin": 0.23017854960061673,
+  "groups": [
+    {
+      "source": "HDM05",
+      "posture": "nằm",
+      "subjects": 2,
+      "frames": 734,
+      "negative": 0,
+      "below": 734,
+      "min_p05_median_p95_max": [
+        0.05162111694828545,
+        0.052314869821557385,
+        0.08297001406660119,
+        0.13286162776741253,
+        0.15574369384569264
+      ],
+      "inferred_min_median_max": null
+    },
+    {
+      "source": "NTU A043",
+      "posture": "cúi",
+      "subjects": 2,
+      "frames": 51,
+      "negative": 0,
+      "below": 18,
+      "min_p05_median_p95_max": [
+        0.28511832807868276,
+        0.2917442792465178,
+        0.4407900496108325,
+        0.7136487089882049,
+        0.8244658780168586
+      ],
+      "inferred_min_median_max": [
+        1.0,
+        8.0,
+        12.0
+      ]
+    },
+    {
+      "source": "NTU A043",
+      "posture": "ngồi",
+      "subjects": 2,
+      "frames": 18,
+      "negative": 2,
+      "below": 17,
+      "min_p05_median_p95_max": [
+        -0.1848562256685955,
+        -0.028948682201986414,
+        0.08899506513744604,
+        0.24598897347600687,
+        0.9873404390073175
+      ],
+      "inferred_min_median_max": [
+        1.0,
+        9.5,
+        13.0
+      ]
+    },
+    {
+      "source": "NTU A043",
+      "posture": "quỳ",
+      "subjects": 4,
+      "frames": 103,
+      "negative": 2,
+      "below": 102,
+      "min_p05_median_p95_max": [
+        -0.07653533054320244,
+        0.026575131337724024,
+        0.2963326910905592,
+        0.3492579610182598,
+        0.3905789891722911
+      ],
+      "inferred_min_median_max": [
+        4.0,
+        10.0,
+        14.0
+      ]
+    },
+    {
+      "source": "NTU A043",
+      "posture": "đứng",
+      "subjects": 4,
+      "frames": 286,
+      "negative": 0,
+      "below": 0,
+      "min_p05_median_p95_max": [
+        0.8781909462249249,
+        0.9576496241860984,
+        1.0104591071310312,
+        1.0390959587127382,
+        1.0445846781531674
+      ],
+      "inferred_min_median_max": [
+        0.0,
+        0.0,
+        4.0
+      ]
+    },
+    {
+      "source": "NTU ADL 17/17",
+      "posture": "cúi",
+      "subjects": 4,
+      "frames": 30,
+      "negative": 0,
+      "below": 0,
+      "min_p05_median_p95_max": [
+        0.7577321431457562,
+        0.8009526096913254,
+        0.9174248224590006,
+        0.9736484304989362,
+        0.9869301034436323
+      ],
+      "inferred_min_median_max": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source": "NTU ADL 17/17",
+      "posture": "ngồi",
+      "subjects": 3,
+      "frames": 40,
+      "negative": 0,
+      "below": 0,
+      "min_p05_median_p95_max": [
+        0.6161007930469261,
+        0.6287776191484062,
+        0.6457892551971403,
+        0.6674492390278153,
+        0.6760150724569547
+      ],
+      "inferred_min_median_max": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source": "NTU ADL 17/17",
+      "posture": "đứng",
+      "subjects": 4,
+      "frames": 389,
+      "negative": 0,
+      "below": 0,
+      "min_p05_median_p95_max": [
+        0.8689266831961358,
+        0.9677755575569139,
+        1.0008212822252804,
+        1.042065747951013,
+        1.045708232755031
+      ],
+      "inferred_min_median_max": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "uncertain_excluded": {
+    "NTU ADL 17/17": 24,
+    "NTU A043": 177,
+    "HDM05": 128
+  },
+  "input_sha256": {
+    "ntu_s001_c001_normalized_com_recheck/frames.csv": "5dfd8aace353ef94e24823ce1973ff8b4acfa79c2442c9c798c6c52d4ef4f3e7",
+    "ntu_s001_c001_adl17_manual_labels.csv": "5fd0a0ea718aa2ed45cfa0682b462ddb914141e5072cb7be376248483459b479",
+    "ntu_s001_c001_a043_manual_labels.csv": "2404c76d8b51a7850bf5fc6b752a51e3af42f0d18fd296c8bc64605312e69850",
+    "ntu_s001_c001_a043_torso_tracking.csv": "46fbd6aadf67bf8c33302f2b9b2c9fdfe0c911b1657986170eb335a44533cd4c",
+    "hdm05_normalized_review/frames.csv": "8785c08dbfd8509423236e4b62f51b1bedb65b699002706bf2702a78686534cd",
+    "hdm05_normalized_review/metadata.json": "7e5172c8a35f0adc20091637ce5e2e9fdb1724f415875597ee8d898a82cd932f",
+    "hdm05_manual_windows.json": "040a18bf0f2d74a892db91f7761fd3ef40152b88736e4cc80dd52eafc065880f"
+  },
+  "script_sha256": "edee92f6a3154dcca9ca9e27a0b66c01ec3a64d93301af8195224dfee2fe5d8f",
+  "status": "exploratory_only"
+}

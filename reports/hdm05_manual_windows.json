@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "screen_sha256": "9d5759733f18bba9e36c24045a697932cc8fd5e524f5616dfec81f29607c891f",
+    "script_sha256": "705088b804ae03c7837b9c8113c43d9fe58b91b6722410c0d3cd8d7d287b8e5e",
+    "model_sha256": "be42bff1ff0589cf0467893bcfbbeb3f9b533ba151031c8cdfb64ca1dcb34947",
+    "motion_sha256": {
+      "HDM_bk_04-01_01_120_poses.npz": "49f06a72c546365c77cda4f557f2c2e55e742cd47b6ebf34b15b7fe174390226",
+      "HDM_dg_04-01_01_120_poses.npz": "7ac4f39d78a41fc74e3293ff5d8e19cde36aa5dd57d88fd197a7ba03d0ba9f6d",
+      "HDM_mm_04-01_01_120_poses.npz": "7d7b1e9bf94977960728a9cc5dd2cdb58dca60d4851c1716cb5571dafff01ad0"
+    },
+    "frame_numbering": "1-based inclusive",
+    "fps": 120,
+    "radius_frames": 120,
+    "origin": "Manual pose review of pilot candidates; assistant-proposed window protocol",
+    "limitations": "SMPL+H projections only; assumes Z up; not independent validation. Deduplicate overlapping frames before analysis."
+  },
+  "records": [
+    {
+      "actor": "bk",
+      "center": 1,
+      "start": 1,
+      "end": 121,
+      "label": "standing"
+    },
+    {
+      "actor": "bk",
+      "center": 10515,
+      "start": 10446,
+      "end": 10573,
+      "label": "uncertain"
+    },
+    {
+      "actor": "dg",
+      "center": 6180,
+      "start": 6060,
+      "end": 6300,
+      "label": "standing"
+    },
+    {
+      "actor": "dg",
+      "center": 6907,
+      "start": 6870,
+      "end": 7027,
+      "label": "lying"
+    },
+    {
+      "actor": "dg",
+      "center": 8179,
+      "start": 8180,
+      "end": 8299,
+      "label": "lying"
+    },
+    {
+      "actor": "dg",
+      "center": 8361,
+      "start": 8241,
+      "end": 8387,
+      "label": "lying"
+    },
+    {
+      "actor": "mm",
+      "center": 7710,
+      "start": 7590,
+      "end": 7830,
+      "label": "standing"
+    },
+    {
+      "actor": "mm",
+      "center": 10023,
+      "start": 9903,
+      "end": 10143,
+      "label": "lying"
+    },
+    {
+      "actor": "mm",
+      "center": 11822,
+      "start": 11816,
+      "end": 11942,
+      "label": "lying"
+    }
+  ]
+}

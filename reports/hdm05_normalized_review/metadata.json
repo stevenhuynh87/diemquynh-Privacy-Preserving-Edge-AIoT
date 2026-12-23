@@ -1,0 +1,65 @@
+{
+  "review_inputs": {
+    "screen_sha256": "9d5759733f18bba9e36c24045a697932cc8fd5e524f5616dfec81f29607c891f",
+    "script_sha256": "705088b804ae03c7837b9c8113c43d9fe58b91b6722410c0d3cd8d7d287b8e5e",
+    "model_sha256": "be42bff1ff0589cf0467893bcfbbeb3f9b533ba151031c8cdfb64ca1dcb34947",
+    "motion_sha256": {
+      "HDM_bk_04-01_01_120_poses.npz": "49f06a72c546365c77cda4f557f2c2e55e742cd47b6ebf34b15b7fe174390226",
+      "HDM_dg_04-01_01_120_poses.npz": "7ac4f39d78a41fc74e3293ff5d8e19cde36aa5dd57d88fd197a7ba03d0ba9f6d",
+      "HDM_mm_04-01_01_120_poses.npz": "7d7b1e9bf94977960728a9cc5dd2cdb58dca60d4851c1716cb5571dafff01ad0"
+    },
+    "frame_numbering": "1-based inclusive",
+    "fps": 120,
+    "radius_frames": 120,
+    "origin": "Manual pose review of pilot candidates; assistant-proposed window protocol",
+    "limitations": "SMPL+H projections only; assumes Z up; not independent validation. Deduplicate overlapping frames before analysis."
+  },
+  "labels_sha256": "040a18bf0f2d74a892db91f7761fd3ef40152b88736e4cc80dd52eafc065880f",
+  "extractor_sha256": "1a2c2f02c3d65cd6ed6a3d9562f0cd923f0d22086663fd947790b3111130a2e2",
+  "analysis_sha256": "f0f568bdfabf503d8bef4ec5fd31d13121b687263ff5fda6565f0e51cb61438a",
+  "unique_counts": {
+    "standing": 603,
+    "uncertain": 128,
+    "lying": 734
+  },
+  "duplicate_frames_removed": 59,
+  "actors": {
+    "bk": {
+      "floor_frame": 1,
+      "floor_proxy_m": -0.014589071273803711,
+      "h_stand_proxy_m": 1.1386721337453427,
+      "standing": 121,
+      "lying": 0
+    },
+    "dg": {
+      "floor_frame": 6180,
+      "floor_proxy_m": 0.00831979513168335,
+      "h_stand_proxy_m": 0.9837062486529649,
+      "standing": 241,
+      "lying": 366
+    },
+    "mm": {
+      "floor_frame": 7710,
+      "floor_proxy_m": -0.00875765085220337,
+      "h_stand_proxy_m": 0.9750653021880686,
+      "standing": 241,
+      "lying": 368
+    }
+  },
+  "lying_min_p05_median_p95_max": [
+    0.05162111694828545,
+    0.052314869821557385,
+    0.08297001406660119,
+    0.13286162776741253,
+    0.15574369384569264
+  ],
+  "h_thr_selected": false,
+  "method": "Exploratory HDM05 h/h_stand. Run alongside review_hdm05_windows.py.\n\nAdvisor: use normalized mocap lying heights separately from NTU negatives.\nProject pilot: SMPL+H mapping, no DMPL, Z up, standing mesh minimum proxy.\nAssistant-proposed implementation: median standing interval per actor as\nin NTU, full precision floor checked against the rounded screening CSV,\nunique actor/frame observations, descriptive frame percentiles only.\n",
+  "limitations": [
+    "Only standing and lying included. Uncertain and other retained in original review.",
+    "Pilot-selected windows; correlated frames are not independent samples.",
+    "Assumed Z up; mesh floor and SMPL+H to NTU joint mapping are proxies.",
+    "Manual labels from projected skeletons; AI-assisted guidance, not independent validation."
+  ],
+  "frames_sha256": "8785c08dbfd8509423236e4b62f51b1bedb65b699002706bf2702a78686534cd"
+}
