@@ -1,5 +1,7 @@
 # Theo dõi nhận xét của thầy — 07/12/2026
 
+**[Cấu hình radar · 25/12/2026](chirp_review.md)** — Cả hai bộ dùng IWR6843AOP. MM-Fi đồng bộ 10 Hz; Taramasco báo cáo 8,3 Hz. Thông số chirp gốc vẫn là TBD.
+
 <!-- e0-radar-sync-20261225 -->
 **Cập nhật radar · 25/12/2026.** Theo thông tin sinh viên cung cấp ngày 25/12/2026, trường hiện không cấp GPU cho sinh viên. Dự án sử dụng Google Colab hoặc dịch vụ tương tự khi cần GPU. Toàn bộ số đo GPU trong báo cáo này được thực hiện trên Tesla T4 của Google Colab.
 
@@ -45,7 +47,7 @@ không phải yêu cầu bổ sung hay cấu hình khoa học đã được th�
 | 2 | Mục 6: mặt sàn gộp theo setup | Kiểm kê clip S001, camera, tracking và bằng chứng sàn; xác minh các clip dùng chung hệ camera trước khi gộp. Dùng hàm chuyển đổi riêng đang có. Ghi mặt phẳng, hướng trục, đơn vị, clip tham gia, clip bị loại và lý do. Chưa chọn thuật toán fit hoặc ngưỡng loại khi chưa xem dữ liệu. |
 | 3 | Mục 4: h/h_stand và tách subject | Sau bước sàn, xác định đoạn đứng và tư thế nằm có bằng chứng; ghi h_stand từng subject trong cùng hệ z-up/mốc sàn. Lập danh sách subject chọn ngưỡng và subject kiểm tra không trùng nhau trước khi chọn ngưỡng. Khóa ngưỡng rồi kiểm nhóm còn lại; báo trường hợp thiếu tracking/đoạn đứng. Chưa đặt giá trị ngưỡng mới. |
 | 4 | Mục 7: L1 trên Colab T4 — đã đo | Đã ghi thời gian, bộ nhớ và dung lượng. Ghi lại thiết bị khi đổi môi trường. |
-| 5 | Mục 7: chirp Taramasco/MM-Fi | Đối chiếu bài gốc, phụ lục và config do tác giả phát hành; mỗi trường ghi nguồn và vị trí cụ thể. Nếu không có, soạn câu hỏi cho tác giả để sinh viên gửi; chưa gửi thư trong đợt này. Giữ TBD, không mượn cấu hình của dataset hoặc radar khác. |
+| 5 | Mục 7: chirp Taramasco/MM-Fi | Đã rà bài gốc, phụ lục MM-Fi và file local; đã soạn hai thư, chưa gửi. Cần cấu hình thu gốc. |
 | 6 | Mục 8: ít nhất 40 bài | Dùng truy vấn/tiêu chí Planning 5.5; ghi truy vấn, ngày tìm, số kết quả/sàng lọc, lý do include/exclude. Đọc nguồn gốc và bổ sung số bài còn thiếu sau khử trùng. Ghi đúng trạng thái đã đọc; không điền kết quả hoặc novelty chỉ từ tiêu đề. |
 
 Mục 4 phụ thuộc bước sàn và dữ liệu local. Mục 7 đã có số đo trên Colab.

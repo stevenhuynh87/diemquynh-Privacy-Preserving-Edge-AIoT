@@ -68,6 +68,8 @@ Trên Tesla T4, đoạn `mm 04-01_01` từ frame 9783 đến 10023, lấy cách 
 
 ## 3. Bằng chứng và phạm vi kết luận
 
+**[Cấu hình radar · 25/12/2026](reports/chirp_review.md)** — Cả hai bộ dùng IWR6843AOP. MM-Fi đồng bộ 10 Hz; Taramasco báo cáo 8,3 Hz. Thông số chirp gốc vẫn là TBD.
+
 - [Kiểm tra hình học chung](reports/e0_shared_surface/20261224T064342543670Z/audit.json)
 - [L1 NTU và L2 laptop](reports/e0_ntu_radar_compare/20261224T071104948461Z/report.md) · [Số liệu](reports/e0_ntu_radar_compare/20261224T071104948461Z/summary.json)
 - [L2 Colab](reports/e0_l2_colab_extra/20261225T023429591185Z/colab_result/report.md) · [Ba lượt đo và sai lệch](reports/e0_l2_colab_extra/20261225T023429591185Z/colab_result/summary.json)

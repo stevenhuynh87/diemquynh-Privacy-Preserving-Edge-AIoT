@@ -1,5 +1,7 @@
 # Sprint 2 — báo cáo tiến độ (bản nháp, 28/11/2026)
 
+**[Cấu hình radar · 25/12/2026](chirp_review.md)** — Cả hai bộ dùng IWR6843AOP. MM-Fi đồng bộ 10 Hz; Taramasco báo cáo 8,3 Hz. Thông số chirp gốc vẫn là TBD.
+
 Theo yêu cầu cập nhật của thầy ngày 22/11/2026, sprint chưa huấn luyện KD.
 Mã extractor, các kết quả E0 và báo cáo thử ngưỡng HDM05 đã được người
 thực hiện push lên `main` (báo cáo ngưỡng: commit `3f98f16`).

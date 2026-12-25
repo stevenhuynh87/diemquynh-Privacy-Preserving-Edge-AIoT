@@ -20,6 +20,7 @@ iwr6843:
   taramasco:
     model: IWR6843AOP
     reported_output_hz: 8.3
+    reported_period_ms: 120
     source: https://peerj.com/articles/19004.pdf
     chirp_start_frequency_ghz: TBD
     chirp_slope_mhz_per_us: TBD
@@ -27,7 +28,13 @@ iwr6843:
     adc_samples_per_chirp: TBD
     chirps_per_frame: TBD
   mmfi:
-    model: IWR6843
+    model: IWR6843AOP
+    model_source: https://proceedings.neurips.cc/paper_files/paper/2023/file/3baf7a39d07e9f4f1e258a412df94521-Supplemental-Datasets_and_Benchmarks.pdf
+    # Appendix A.10: hardware capability, not capture rate
+    hardware_max_fps: 30
+    # Main paper 3.1 and 3.2: point aggregation and dataset synchronization
+    point_aggregation_window_s: 0.5
+    synchronization_hz: 10
     source: https://papers.nips.cc/paper_files/paper/2023/file/3baf7a39d07e9f4f1e258a412df94521-Paper-Datasets_and_Benchmarks.pdf
     chirp_start_frequency_ghz: TBD
     chirp_slope_mhz_per_us: TBD
