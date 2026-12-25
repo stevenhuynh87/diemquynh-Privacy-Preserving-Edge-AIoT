@@ -1,0 +1,11 @@
+{
+  "method_origin": "Assistant-proposed output verification",
+  "timestamp_utc": "2026-12-24T06:15:32.045552+00:00",
+  "verified_files": 20,
+  "distinct_hashes": 20,
+  "total_bytes": 125831680,
+  "benchmark_sha256": "1e77d47bcd081ee5ebc6452b35716013fb9edaab7e0b94bd8d6a9609da37e963",
+  "trace_sha256": "e78125a37229e58b0a3116daec8f2cd99606b2d36d77fc0e3ace6e34899dc5e7",
+  "integrity_checks_passed": true,
+  "physical_accuracy_validated": false
+}

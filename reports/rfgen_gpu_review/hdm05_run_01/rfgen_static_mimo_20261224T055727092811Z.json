@@ -1,0 +1,122 @@
+{
+  "test": "Static SMPL mesh to FMCW MIMO",
+  "timestamp_utc": "2026-12-24T05:57:27.088300+00:00",
+  "method_origin": "Assistant-proposed integration diagnostic",
+  "commit": "3393af632d3c720949442d7b2e9edb026150a999",
+  "gpu": "Tesla T4",
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "mitsuba": "3.5.2",
+  "mesh_sha256": "dac49f8a1d26eb0efa0d83515bd2a710935a1dbfdc3ddfaa4ae7a6c39acdab7e",
+  "config_sha256": "3d551c290578f1cbe851833642d6a9900e5c0e6006371c37e884ea935f06d087",
+  "config": {
+    "c0": 299792458,
+    "num_tx": 3,
+    "num_rx": 4,
+    "fc": 77000000000.0,
+    "slope": 60.012,
+    "adc_samples": 256,
+    "adc_start_time": 6,
+    "sample_rate": 4400,
+    "idle_time": 7,
+    "ramp_end_time": 65,
+    "chirp_per_frame": 128,
+    "frame_per_second": 10,
+    "num_doppler_bins": 128,
+    "num_range_bins": 256,
+    "num_angle_bins": 64,
+    "power": 15,
+    "tx_loc": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        4,
+        0.0,
+        0.0
+      ],
+      [
+        2,
+        1,
+        0.0
+      ]
+    ],
+    "rx_loc": [
+      [
+        -6,
+        0.0,
+        0.0
+      ],
+      [
+        -5,
+        0.0,
+        0.0
+      ],
+      [
+        -4,
+        0.0,
+        0.0
+      ],
+      [
+        -3,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "sensor_transform": [
+    [
+      -1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0,
+      3.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "reflection_points": 690,
+  "pir_distance_channel": 0,
+  "pir_intensity_channel": 1,
+  "shape": [
+    3,
+    4,
+    128,
+    256
+  ],
+  "dtype": "torch.complex128",
+  "finite": true,
+  "nonzero": true,
+  "mimo_elapsed_s": 2.0048037589999694,
+  "peak_torch_allocated_MiB": 46.619140625,
+  "output_bytes": 6291456,
+  "passed": true,
+  "limitations": [
+    "Static SMPL template",
+    "Custom coordinate and intensity adapter",
+    "Default scene emitter differs from sensor origin",
+    "Default TI1843 configuration",
+    "Single run without warm-up",
+    "Timing excludes ray tracing",
+    "PyTorch memory excludes external allocations",
+    "No motion or Doppler validation",
+    "Not an E0 benchmark"
+  ]
+}

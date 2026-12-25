@@ -1,0 +1,342 @@
+{
+  "test": "HDM05 motion FMCW MIMO pilot",
+  "method_origin": "Assistant-proposed integration adapter",
+  "timestamp_utc": "2026-12-24T06:14:25.887812+00:00",
+  "commit": "3393af632d3c720949442d7b2e9edb026150a999",
+  "gpu": "Tesla T4",
+  "python": "3.10.22",
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "numpy": "1.23.1",
+  "config": {
+    "c0": 299792458,
+    "num_tx": 3,
+    "num_rx": 4,
+    "fc": 77000000000.0,
+    "slope": 60.012,
+    "adc_samples": 256,
+    "adc_start_time": 6,
+    "sample_rate": 4400,
+    "idle_time": 7,
+    "ramp_end_time": 65,
+    "chirp_per_frame": 128,
+    "frame_per_second": 10,
+    "num_doppler_bins": 128,
+    "num_range_bins": 256,
+    "num_angle_bins": 64,
+    "power": 15,
+    "tx_loc": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        4,
+        0.0,
+        0.0
+      ],
+      [
+        2,
+        1,
+        0.0
+      ]
+    ],
+    "rx_loc": [
+      [
+        -6,
+        0.0,
+        0.0
+      ],
+      [
+        -5,
+        0.0,
+        0.0
+      ],
+      [
+        -4,
+        0.0,
+        0.0
+      ],
+      [
+        -3,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "config_sha256": "3d551c290578f1cbe851833642d6a9900e5c0e6006371c37e884ea935f06d087",
+  "trace_sha256": "e78125a37229e58b0a3116daec8f2cd99606b2d36d77fc0e3ace6e34899dc5e7",
+  "motion_frames": 61,
+  "motion_fps": 30.0,
+  "radar_frames": 20,
+  "radar_fps": 10,
+  "duration_s": 2.0,
+  "sensor_origin": [
+    0.0,
+    1.0,
+    3.0
+  ],
+  "rotation": [
+    [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0
+    ]
+  ],
+  "warmup_frames": 1,
+  "common_points_per_pair": [
+    176,
+    173,
+    170,
+    168,
+    166,
+    167,
+    166,
+    165,
+    163,
+    161,
+    162,
+    158,
+    157,
+    160,
+    162,
+    161,
+    163,
+    163,
+    160,
+    159,
+    160,
+    162,
+    160,
+    160,
+    159,
+    159,
+    159,
+    159,
+    160,
+    160,
+    160,
+    160,
+    160,
+    160,
+    161,
+    161,
+    161,
+    159,
+    158,
+    157,
+    157,
+    157,
+    157,
+    157,
+    156,
+    156,
+    155,
+    157,
+    157,
+    158,
+    155,
+    154,
+    156,
+    153,
+    152,
+    151,
+    149,
+    149,
+    149,
+    148
+  ],
+  "mimo_total_s": 38.536953263000214,
+  "mimo_mean_ms": 1926.8476631500107,
+  "mimo_median_ms": 1808.8171029999103,
+  "mimo_p95_ms": 2415.3106111500847,
+  "peak_torch_allocated_MiB": 18.9794921875,
+  "output_bytes": 125831680,
+  "passed": true,
+  "records": [
+    {
+      "radar_frame": 0,
+      "time_s": 0.0,
+      "mimo_elapsed_s": 1.7905812849999165,
+      "transfer_and_write_s": 0.00789993999978833,
+      "bytes": 6291584,
+      "sha256": "26dfdda6dc4039cb0bc1b21101a4a17594c28afa2362da2d9d5e1b42cb15453d"
+    },
+    {
+      "radar_frame": 1,
+      "time_s": 0.1,
+      "mimo_elapsed_s": 2.4146120380000866,
+      "transfer_and_write_s": 0.005791379000129382,
+      "bytes": 6291584,
+      "sha256": "b828ea6a5e94ec5472ac8e5cce072feb2eca1783618bb9ab1290af0054817687"
+    },
+    {
+      "radar_frame": 2,
+      "time_s": 0.2,
+      "mimo_elapsed_s": 2.018172306999986,
+      "transfer_and_write_s": 0.004896500000086235,
+      "bytes": 6291584,
+      "sha256": "1e072e17c652cb8766a6cdff496e24443b15873781ce63b644bdf19dcfe844ad"
+    },
+    {
+      "radar_frame": 3,
+      "time_s": 0.3,
+      "mimo_elapsed_s": 1.8249809180001648,
+      "transfer_and_write_s": 0.004862668999976449,
+      "bytes": 6291584,
+      "sha256": "7ce4edf28b942831d3279a66993bc5d0b87e4352fa367638e7e55e4114760a59"
+    },
+    {
+      "radar_frame": 4,
+      "time_s": 0.4,
+      "mimo_elapsed_s": 1.8014798529998188,
+      "transfer_and_write_s": 0.005452731000332278,
+      "bytes": 6291584,
+      "sha256": "e7baff450acef83bcb3a59c98dde5c168b42553c60af336631a5f0e6e2145a9f"
+    },
+    {
+      "radar_frame": 5,
+      "time_s": 0.5,
+      "mimo_elapsed_s": 1.8181044489997475,
+      "transfer_and_write_s": 0.004920779000258335,
+      "bytes": 6291584,
+      "sha256": "206dd87d2b42442ccaa0c9ac02765fdbe555b5b252c16e3cf8c076c88038859b"
+    },
+    {
+      "radar_frame": 6,
+      "time_s": 0.6,
+      "mimo_elapsed_s": 1.8052352930003508,
+      "transfer_and_write_s": 0.005235939999693073,
+      "bytes": 6291584,
+      "sha256": "a161f2973bb717b8dd258bd4ec02b60f0d3e8de4ac0036e417b3c7ef917995ab"
+    },
+    {
+      "radar_frame": 7,
+      "time_s": 0.7,
+      "mimo_elapsed_s": 2.012995315000353,
+      "transfer_and_write_s": 0.005872575000012148,
+      "bytes": 6291584,
+      "sha256": "bb99ad86ff8f6a77cb09de1c59f13ab9562c8f6b13280341fbd2067033cedd9f"
+    },
+    {
+      "radar_frame": 8,
+      "time_s": 0.8,
+      "mimo_elapsed_s": 2.4285835010000483,
+      "transfer_and_write_s": 0.004833721999602858,
+      "bytes": 6291584,
+      "sha256": "81da48a7c569abd8fe0721c9c7f4af1f8d697f9716207cce1d8f7b2c41f74a86"
+    },
+    {
+      "radar_frame": 9,
+      "time_s": 0.9,
+      "mimo_elapsed_s": 1.7982358959998237,
+      "transfer_and_write_s": 0.0048774100000628096,
+      "bytes": 6291584,
+      "sha256": "3fd4cd751b78eb55398e047c8ae2f1d94fa0a107a7960314a17329368941c452"
+    },
+    {
+      "radar_frame": 10,
+      "time_s": 1.0,
+      "mimo_elapsed_s": 1.8072084280001945,
+      "transfer_and_write_s": 0.005014049999772396,
+      "bytes": 6291584,
+      "sha256": "12ac24364428bfe674677541a7a4a9cbe0824dbbba88334a05db1513abc970b6"
+    },
+    {
+      "radar_frame": 11,
+      "time_s": 1.1,
+      "mimo_elapsed_s": 1.8084599879998677,
+      "transfer_and_write_s": 0.004817181999897002,
+      "bytes": 6291584,
+      "sha256": "c9813c5856142a9eb36b8627f7c5025ae8acfa9c09d01a6b02cfdb99d5c431eb"
+    },
+    {
+      "radar_frame": 12,
+      "time_s": 1.2,
+      "mimo_elapsed_s": 1.7959756089999246,
+      "transfer_and_write_s": 0.0047963290003281145,
+      "bytes": 6291584,
+      "sha256": "b41a1815e976e3e90be1a1682b69e1904fdc70c55a1c758bbf7ce7a8df8ea0c0"
+    },
+    {
+      "radar_frame": 13,
+      "time_s": 1.3,
+      "mimo_elapsed_s": 1.7962915789998988,
+      "transfer_and_write_s": 0.005878991999907157,
+      "bytes": 6291584,
+      "sha256": "903163cd219851a7beca449f96b130fe29b5730ee9c56d69ed5a7816a91552c7"
+    },
+    {
+      "radar_frame": 14,
+      "time_s": 1.4,
+      "mimo_elapsed_s": 2.1712314549999974,
+      "transfer_and_write_s": 0.005896523000046727,
+      "bytes": 6291584,
+      "sha256": "360e63de3225100298f1544d1dfc0581ea28f6a1c270f25d447c9753243ae38c"
+    },
+    {
+      "radar_frame": 15,
+      "time_s": 1.5,
+      "mimo_elapsed_s": 2.2228905820002183,
+      "transfer_and_write_s": 0.004889615999672969,
+      "bytes": 6291584,
+      "sha256": "bbba363e21a5580fa086ea7d0f2892024e1ef610cf52b072505e6e99f0c5c8db"
+    },
+    {
+      "radar_frame": 16,
+      "time_s": 1.6,
+      "mimo_elapsed_s": 1.8091742179999528,
+      "transfer_and_write_s": 0.004802567000297131,
+      "bytes": 6291584,
+      "sha256": "84b8e4f4e3e5df783b487c4079e6d8ab1967286326c4177cf5fff70deca65716"
+    },
+    {
+      "radar_frame": 17,
+      "time_s": 1.7,
+      "mimo_elapsed_s": 1.7946481149997453,
+      "transfer_and_write_s": 0.005000542999823665,
+      "bytes": 6291584,
+      "sha256": "66621c6f2bece91b3fe31964bbbf90bc517276fec93f76f501e96018cdd37184"
+    },
+    {
+      "radar_frame": 18,
+      "time_s": 1.8,
+      "mimo_elapsed_s": 1.795892171000105,
+      "transfer_and_write_s": 0.004982945999927324,
+      "bytes": 6291584,
+      "sha256": "21b2dc2f8d8741370cc390bfaef915e9135b7240fd4ad3543a6bf001e536b113"
+    },
+    {
+      "radar_frame": 19,
+      "time_s": 1.9,
+      "mimo_elapsed_s": 1.8222002630000134,
+      "transfer_and_write_s": 0.00500242399994022,
+      "bytes": 6291584,
+      "sha256": "3b7af19709e7f454dc15aac398c00acc094b4711fe806a283f204ff5edd2e751"
+    }
+  ],
+  "limitations": [
+    "Single HDM05 motion window",
+    "Default TI1843 configuration",
+    "Not the measured IWR6843 configuration",
+    "Common-pixel linear interpolation",
+    "Pixel identity is not material-point correspondence",
+    "No independent Doppler validation",
+    "No floor correction",
+    "Timing excludes ray tracing and file writing",
+    "Memory measurement covers PyTorch allocations only",
+    "Single measured sequence after warm-up",
+    "Not the five-clip NTU E0 benchmark"
+  ]
+}

@@ -1,0 +1,356 @@
+{
+  "test": "HDM05 motion mesh ray tracing",
+  "method_origin": "Assistant-proposed integration diagnostic",
+  "timestamp_utc": "2026-12-24T06:12:25.206387+00:00",
+  "commit": "3393af632d3c720949442d7b2e9edb026150a999",
+  "source_sha256": "7760d0ed98af93c26c72cb1a89d6ceff67c5d8d28da2d6b3e4692e633eaf05b5",
+  "topology_sha256": "19710f11eb74fe51d7e33eb10372acbc86fb24d21cbc040cdf80ac793fb5d971",
+  "trace_sha256": "e78125a37229e58b0a3116daec8f2cd99606b2d36d77fc0e3ace6e34899dc5e7",
+  "gpu": "Tesla T4",
+  "torch": "2.5.1+cu121",
+  "mitsuba": "3.5.2",
+  "rotation": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0
+    ]
+  ],
+  "fps": 30.0,
+  "frame_count": 61,
+  "frames_without_points": 0,
+  "reflection_points_min": 150,
+  "reflection_points_median": 160.0,
+  "reflection_points_max": 179,
+  "trace_total_s": 0.8162998310021976,
+  "trace_median_ms": 12.390101000164577,
+  "output_bytes": 305873,
+  "passed": true,
+  "frames": [
+    {
+      "frame_1based": 9783,
+      "reflection_points": 179,
+      "elapsed_s": 0.04978965100008281
+    },
+    {
+      "frame_1based": 9787,
+      "reflection_points": 179,
+      "elapsed_s": 0.012970343000233697
+    },
+    {
+      "frame_1based": 9791,
+      "reflection_points": 174,
+      "elapsed_s": 0.012927186000069923
+    },
+    {
+      "frame_1based": 9795,
+      "reflection_points": 172,
+      "elapsed_s": 0.013001985999835597
+    },
+    {
+      "frame_1based": 9799,
+      "reflection_points": 170,
+      "elapsed_s": 0.012648910999814689
+    },
+    {
+      "frame_1based": 9803,
+      "reflection_points": 168,
+      "elapsed_s": 0.013310458999967523
+    },
+    {
+      "frame_1based": 9807,
+      "reflection_points": 169,
+      "elapsed_s": 0.01250508200018885
+    },
+    {
+      "frame_1based": 9811,
+      "reflection_points": 166,
+      "elapsed_s": 0.012553056999877299
+    },
+    {
+      "frame_1based": 9815,
+      "reflection_points": 167,
+      "elapsed_s": 0.012162638000063453
+    },
+    {
+      "frame_1based": 9819,
+      "reflection_points": 164,
+      "elapsed_s": 0.012001196000255732
+    },
+    {
+      "frame_1based": 9823,
+      "reflection_points": 162,
+      "elapsed_s": 0.012641225999686867
+    },
+    {
+      "frame_1based": 9827,
+      "reflection_points": 163,
+      "elapsed_s": 0.011985969999841473
+    },
+    {
+      "frame_1based": 9831,
+      "reflection_points": 158,
+      "elapsed_s": 0.012159043999872665
+    },
+    {
+      "frame_1based": 9835,
+      "reflection_points": 160,
+      "elapsed_s": 0.013306704000115133
+    },
+    {
+      "frame_1based": 9839,
+      "reflection_points": 163,
+      "elapsed_s": 0.01213026000004902
+    },
+    {
+      "frame_1based": 9843,
+      "reflection_points": 162,
+      "elapsed_s": 0.01192620200026795
+    },
+    {
+      "frame_1based": 9847,
+      "reflection_points": 163,
+      "elapsed_s": 0.01231314000006023
+    },
+    {
+      "frame_1based": 9851,
+      "reflection_points": 164,
+      "elapsed_s": 0.011730822000117769
+    },
+    {
+      "frame_1based": 9855,
+      "reflection_points": 163,
+      "elapsed_s": 0.012975395000012213
+    },
+    {
+      "frame_1based": 9859,
+      "reflection_points": 160,
+      "elapsed_s": 0.012007775000256515
+    },
+    {
+      "frame_1based": 9863,
+      "reflection_points": 160,
+      "elapsed_s": 0.012152753000009398
+    },
+    {
+      "frame_1based": 9867,
+      "reflection_points": 162,
+      "elapsed_s": 0.013680836999810708
+    },
+    {
+      "frame_1based": 9871,
+      "reflection_points": 163,
+      "elapsed_s": 0.01174625899966486
+    },
+    {
+      "frame_1based": 9875,
+      "reflection_points": 160,
+      "elapsed_s": 0.013949088000117627
+    },
+    {
+      "frame_1based": 9879,
+      "reflection_points": 161,
+      "elapsed_s": 0.011945486000058736
+    },
+    {
+      "frame_1based": 9883,
+      "reflection_points": 159,
+      "elapsed_s": 0.01216348600019046
+    },
+    {
+      "frame_1based": 9887,
+      "reflection_points": 159,
+      "elapsed_s": 0.012334255000041594
+    },
+    {
+      "frame_1based": 9891,
+      "reflection_points": 160,
+      "elapsed_s": 0.011627587000020867
+    },
+    {
+      "frame_1based": 9895,
+      "reflection_points": 160,
+      "elapsed_s": 0.012069934000010107
+    },
+    {
+      "frame_1based": 9899,
+      "reflection_points": 160,
+      "elapsed_s": 0.014192894999723649
+    },
+    {
+      "frame_1based": 9903,
+      "reflection_points": 160,
+      "elapsed_s": 0.012738202000036836
+    },
+    {
+      "frame_1based": 9907,
+      "reflection_points": 161,
+      "elapsed_s": 0.012329842999861285
+    },
+    {
+      "frame_1based": 9911,
+      "reflection_points": 160,
+      "elapsed_s": 0.012323545000072045
+    },
+    {
+      "frame_1based": 9915,
+      "reflection_points": 160,
+      "elapsed_s": 0.012515883000105532
+    },
+    {
+      "frame_1based": 9919,
+      "reflection_points": 161,
+      "elapsed_s": 0.01224650299991481
+    },
+    {
+      "frame_1based": 9923,
+      "reflection_points": 161,
+      "elapsed_s": 0.013070060999780253
+    },
+    {
+      "frame_1based": 9927,
+      "reflection_points": 162,
+      "elapsed_s": 0.012143006000314926
+    },
+    {
+      "frame_1based": 9931,
+      "reflection_points": 161,
+      "elapsed_s": 0.014811166000072262
+    },
+    {
+      "frame_1based": 9935,
+      "reflection_points": 159,
+      "elapsed_s": 0.011938745999941602
+    },
+    {
+      "frame_1based": 9939,
+      "reflection_points": 158,
+      "elapsed_s": 0.012733492000279512
+    },
+    {
+      "frame_1based": 9943,
+      "reflection_points": 157,
+      "elapsed_s": 0.01217968099990685
+    },
+    {
+      "frame_1based": 9947,
+      "reflection_points": 157,
+      "elapsed_s": 0.011733308000202669
+    },
+    {
+      "frame_1based": 9951,
+      "reflection_points": 157,
+      "elapsed_s": 0.012311913999837998
+    },
+    {
+      "frame_1based": 9955,
+      "reflection_points": 157,
+      "elapsed_s": 0.014242963000015152
+    },
+    {
+      "frame_1based": 9959,
+      "reflection_points": 157,
+      "elapsed_s": 0.012631712999791489
+    },
+    {
+      "frame_1based": 9963,
+      "reflection_points": 156,
+      "elapsed_s": 0.012390101000164577
+    },
+    {
+      "frame_1based": 9967,
+      "reflection_points": 156,
+      "elapsed_s": 0.012300540000069304
+    },
+    {
+      "frame_1based": 9971,
+      "reflection_points": 157,
+      "elapsed_s": 0.012615015999926982
+    },
+    {
+      "frame_1based": 9975,
+      "reflection_points": 158,
+      "elapsed_s": 0.012247507000211044
+    },
+    {
+      "frame_1based": 9979,
+      "reflection_points": 159,
+      "elapsed_s": 0.014379371000359242
+    },
+    {
+      "frame_1based": 9983,
+      "reflection_points": 159,
+      "elapsed_s": 0.012316303000261541
+    },
+    {
+      "frame_1based": 9987,
+      "reflection_points": 157,
+      "elapsed_s": 0.01195303500026057
+    },
+    {
+      "frame_1based": 9991,
+      "reflection_points": 157,
+      "elapsed_s": 0.01298014099984357
+    },
+    {
+      "frame_1based": 9995,
+      "reflection_points": 157,
+      "elapsed_s": 0.01254547200005618
+    },
+    {
+      "frame_1based": 9999,
+      "reflection_points": 155,
+      "elapsed_s": 0.014662273000340065
+    },
+    {
+      "frame_1based": 10003,
+      "reflection_points": 153,
+      "elapsed_s": 0.013030972000251495
+    },
+    {
+      "frame_1based": 10007,
+      "reflection_points": 152,
+      "elapsed_s": 0.012330300000030547
+    },
+    {
+      "frame_1based": 10011,
+      "reflection_points": 151,
+      "elapsed_s": 0.012203577000036603
+    },
+    {
+      "frame_1based": 10015,
+      "reflection_points": 151,
+      "elapsed_s": 0.01628927699994165
+    },
+    {
+      "frame_1based": 10019,
+      "reflection_points": 150,
+      "elapsed_s": 0.016398879000007582
+    },
+    {
+      "frame_1based": 10023,
+      "reflection_points": 150,
+      "elapsed_s": 0.01479741399998602
+    }
+  ],
+  "limitations": [
+    "HDM05 motion only",
+    "SMPL+H direct vertex adapter",
+    "No DMPL applied",
+    "No floor correction",
+    "Default RF-Genesis scene",
+    "Single run without warm-up",
+    "No FMCW generation in this step",
+    "Not the five-clip NTU E0 benchmark"
+  ]
+}

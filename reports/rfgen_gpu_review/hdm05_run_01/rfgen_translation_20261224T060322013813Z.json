@@ -1,0 +1,36 @@
+{
+  "test": "SMPL mesh translation diagnostic",
+  "timestamp_utc": "2026-12-24T06:03:22.010141+00:00",
+  "method_origin": "Assistant-proposed diagnostic",
+  "commit": "3393af632d3c720949442d7b2e9edb026150a999",
+  "gpu": "Tesla T4",
+  "translations_m": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.1,
+      0.0,
+      0.0
+    ]
+  ],
+  "visible_pixels": [
+    746,
+    750
+  ],
+  "mean_displacement_m": [
+    0.09999692440032959,
+    0.0,
+    0.0
+  ],
+  "max_absolute_error_m": 3.576278687078549e-08,
+  "tolerance_m": 1e-05,
+  "passed": true,
+  "limitations": [
+    "Synthetic translation only",
+    "No NTU motion",
+    "Not an E0 benchmark"
+  ]
+}

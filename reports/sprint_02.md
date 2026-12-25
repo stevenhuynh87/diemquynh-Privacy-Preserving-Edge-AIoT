@@ -37,9 +37,16 @@ nhân quả và `tracking_quality` tùy chọn. Chi tiết giá trị đo, giớ
 và lệnh chạy ghi trong `reports/physics_extractor_verification.md`.
 `a_peak` chưa dùng để huấn luyện; `h_thr` chưa nghiệm thu.
 
-## 2. Pilot E0 — đã chạy L2, còn giới hạn
+## 2. Pilot E0 — đã đo L1 và L2
 
-Năm clip NTU RGB+D 120, một cảnh: 2 ngã A043 và 3 ADL A006/A008/A009.
+<!-- e0-radar-sync-20261225 -->
+**Cập nhật radar · 25/12/2026.** Theo thông tin sinh viên cung cấp ngày 25/12/2026, trường hiện không cấp GPU cho sinh viên. Dự án sử dụng Google Colab hoặc dịch vụ tương tự khi cần GPU. Toàn bộ số đo GPU trong báo cáo này được thực hiện trên Tesla T4 của Google Colab.
+
+Đã chạy L1 RF-Genesis điều chỉnh trên HDM05 và 5 clip NTU. Trên NTU, trace 379 frame và sinh 123 frame MIMO mất 246,429674 s. L2 NumPy laptop: 0,069254 ms/frame; NumPy CPU Colab: 0,063969; PyTorch CUDA Colab: 0,127584. Đề xuất dùng L2 CPU cho pilot, L1 cho tập nhỏ. [Báo cáo và bằng chứng](../pilot_benchmark.md).
+
+### Các lần đo gộp trên laptop
+
+Lần đo ban đầu trên laptop với năm clip NTU RGB+D 120, một cảnh: 2 ngã A043 và 3 ADL A006/A008/A009.
 `sim/thermal_render.py` tạo ảnh 24×32 từ đường khớp; `sim/radar_sim.py`
 lấy điểm trên đường khớp và tính Doppler hướng tâm. Đây là proxy hình học,
 chưa lấy điểm bề mặt và chưa mô phỏng sóng RF. Đã kiểm tra kích thước và
@@ -47,7 +54,7 @@ giá trị hữu hạn của cả năm NPZ: 379 frame, tổng 1.143.899 byte.
 `eval/latency.py::benchmark` đo một lượt lạnh trên CPU, gồm thermal + L2
 + ghi NPZ, trung bình có trọng số 0,937 ms/frame. Không tính đọc đầu vào.
 Không có CUDA trên máy này nên VRAM không áp dụng. Theo Plan B của thầy,
-L2 là mức chính cho pilot máy hiện tại; RF-Genesis L1 chưa được benchmark.
+L2 là mức chính cho pilot máy hiện tại; L1 đã được đo riêng trên Colab T4.
 Chi tiết năm clip và ảnh xem nhanh nằm trong `pilot_benchmark.md`.
 Theo nhận xét mới nhất của thầy, đã chạy thêm một lượt warm-up và ba lượt
 đo L2: 1,044 / 1,014 / 1,030 ms/frame, trung vị 1,030 ms/frame;
@@ -60,9 +67,8 @@ renderer mesh hay khẳng định tốc độ L1. Diff local gửi sau đó cho 
 
 Sau đó đã chạy lại trên commit mã `029ead1` với nhãn hình trụ đúng:
 1,314 / 1,410 / 1,380 ms/frame, trung vị 1,380 ms/frame; mỗi lượt
-379 frame, năm NPZ tổng 2.252.522 byte. Đây là kết quả đo mới nhất
-trên máy local; config có SHA-256 và kiểm tra JSON/NPZ ghi chi tiết
-trong `pilot_benchmark.md`. L1 GPU trường chưa chạy.
+379 frame, năm NPZ tổng 2.252.522 byte. Đây là phép đo gồm thermal, L2 và ghi nén; config có SHA-256 và kiểm tra JSON/NPZ ghi chi tiết
+trong `pilot_benchmark.md`. Kết quả L1 được báo riêng ở đầu mục 2.
 
 `docs/e0_scenario_catalog.md` là danh mục **đề xuất** 8 kiểu ngã, 10 ADL,
 5 confounder. E0 mới có 5 clip thật và chưa cài confounder (để Sprint 3).
@@ -80,7 +86,7 @@ cho lần chạy E0 proxy; FPS 30 của NTU chỉ giả định từ metadata RG
 1. Gửi thầy `PhysicsExtractor`, test rơi tự do và báo cáo ngưỡng để xem sớm.
    Không cần tiếp tục thử HDM05 để điều chỉnh ngưỡng pilot.
 2. Kiểm tra độ nhạy trên nhiều cảnh/người, thời gian lặp lại, và giới hạn
-   mô hình L2; chỉ thử L1 khi có máy CUDA phù hợp. Không suy ra độ trễ
+   mô hình L2; dùng L1 Colab đối chiếu trên tập nhỏ. Không suy ra độ trễ
    báo động 1,5 s từ thời gian render mỗi frame.
 3. Đối chiếu chirp với cấu hình gốc nếu nhận được; giữ `TBD` khi chưa có.
 4. Kiểm kê lit matrix ≥40 bài và các bài thầy chỉ định; chuẩn bị demo

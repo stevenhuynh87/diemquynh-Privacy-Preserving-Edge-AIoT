@@ -1,0 +1,32 @@
+{
+  "test": "RF-Genesis static SMPL mesh ray tracing",
+  "timestamp_utc": "2026-12-24T05:52:37.320725+00:00",
+  "method_origin": "Assistant-proposed diagnostic",
+  "commit": "3393af632d3c720949442d7b2e9edb026150a999",
+  "gpu": "Tesla T4",
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "mitsuba": "3.5.2",
+  "variant": "cuda_ad_rgb",
+  "mesh_sha256": "dac49f8a1d26eb0efa0d83515bd2a710935a1dbfdc3ddfaa4ae7a6c39acdab7e",
+  "pir_shape": [
+    128,
+    128,
+    3
+  ],
+  "pointcloud_shape": [
+    16384,
+    3
+  ],
+  "finite_pir": true,
+  "positive_distance_pixels": 690,
+  "positive_intensity_pixels": 1147,
+  "passed": true,
+  "limitations": [
+    "Static SMPL template mesh",
+    "Locally exported PLY",
+    "No NTU motion input",
+    "No FMCW signal generation in this test",
+    "Not an E0 benchmark"
+  ]
+}
