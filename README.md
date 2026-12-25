@@ -1,34 +1,73 @@
 # Privacy-Preserving Fall Detection
 
-Sprint 1 project for privacy-preserving fall detection using thermal and
-radar sensing. The CNN pilot uses thermal frames. Radar work currently
-covers raw-frame reading and sensor checks.
+This project studies fall detection using low-resolution thermal images
+and mmWave radar without RGB video at inference. The Sprint 1 CNN used
+thermal frames only. Sprint 2 evaluates physics features and simulation cost.
 
 ## Sprint 2 - Pilot FallTwin and PhysicsExtractor
 
-**Status as of 26/11/2026: PARTIALLY COMPLETED.**
+**25 December 2026 · E0 benchmark complete for five clips in one scene.
+Threshold validation and literature review remain open.**
 
-### Completed
-- Implemented PhysicsExtractor and NTU physics/quality utilities.
-- Automated tests: see `reports/physics_extractor_verification.md` for
-  scoped commands; some integration tests require local datasets.
-- Performed real NTU skeleton tracking and physics audits.
-- Committed source code, tests, and reports to GitHub.
+[Sprint 2 report](reports/sprint_02.md) · [Advisor follow-up](reports/advisor_followup_plan.md) · [E0 benchmark](pilot_benchmark.md)
 
-### Pending
-- Real-data calibration of `h_thr` from verified lying poses.
-- Validation of ground-relative COM height and T_ground.
-- Initial `sim/thermal_render.py` ThermalRenderer.
-- Radar simulation pilot: RadarSimL1 and RadarSimL2.
-- E0 experiment: 5 clips in 1 scene.
-- Benchmark of runtime, VRAM, and output size.
-- `sensor_params.yaml` and `pilot_benchmark.md`.
+### E0: thermal and radar simulation
 
-**Note:** Synthetic physics tests are not equivalent to
-a completed FallTwin simulation or real-data calibration.
+Five NTU clips (two falls and three daily activities) supplied 379 source
+frames. The [thermal renderer](sim/thermal_render.py) produced 24 × 32
+images with uncalibrated intensities. Both radar levels used the same
+skeletons. L1 used an open mesh built from L2 point rings.
 
-See [PhysicsExtractor report](reports/physics_extractor_sprint2.md)
-and [synthetic threshold pilot](reports/physics_hthr_synthetic_pilot_v2.md).
+| Radar implementation | Hardware | Time for five clips | Output |
+| --- | --- | ---: | --- |
+| Adapted RF-Genesis L1 | Colab Tesla T4 | 246.429674 s | 123 MIMO frames at 10 Hz |
+| RadarSimL2, NumPy | Laptop CPU | 0.026247 s | 379 point clouds |
+| L2, NumPy | Colab CPU | 0.024244 s | 379 point clouds |
+| L2, PyTorch CUDA | Colab Tesla T4 | 0.048355 s | 379 point clouds |
+
+L1 ran once after warm-up: 3.492 s for ray tracing and 242.938 s for MIMO,
+excluding mesh preparation. L2 times are medians of three runs after
+warm-up. Both Colab L2 runs matched the laptop reference for coordinates
+and radial velocities on these clips.
+
+**Pilot choice:** use CPU L2 for routine experiments and L1 for small
+comparisons. The outputs and timing boundaries differ. These measurements
+do not establish RF accuracy, detector latency or a hardware speedup.
+
+[NTU L1/L2 comparison](reports/e0_ntu_radar_compare/20261224T071104948461Z/report.md) ·
+[Colab L2 checks](reports/e0_l2_colab_extra/20261225T023429591185Z/colab_result/report.md) ·
+[Separate HDM05 pilot](reports/rfgen_gpu_review/hdm05_run_01/report.md)
+
+### Physics and posture review
+
+- [PhysicsExtractor verification](reports/physics_extractor_verification.md)
+  covers vertical kinematics, smoothing and tracking quality.
+- The [NTU floor review](reports/ntu_s001_c001_floor_check.md) records
+  four P006 RGB frames. The foot residuals remain unexplained.
+- The [threshold report](reports/hthr_pilot_review/report.md) summarizes
+  635 NTU A043 frames and 483 daily-activity frames. Frame-level NTU
+  labels remain local. Some image interpretation was AI-assisted and
+  needs independent review.
+- The exploratory cutoff for `h/h_stand` was **0.385922**, with a margin
+  of **0.230179** to the lowest seated value in the fully tracked NTU
+  daily-activity sample. All 734 reviewed HDM05 lying frames fell below
+  it. This dimensionless ratio does not replace the threshold in metres.
+
+### Open work
+
+1. **Validate the cutoff.** The fully tracked daily-activity sample lacked
+   kneeling examples. In A043, 102 of 103 kneeling frames fell below the
+   cutoff, with inferred joints present. Check tracking quality and
+   held-out subjects before using this rule for ground-contact duration.
+   Frame counts are not false alarms per day.
+2. **Confirm radar capture settings.** The [source review](reports/chirp_review.md)
+   identifies IWR6843AOP for both Taramasco and MM-Fi. Original chirp
+   settings remain `TBD` in [sensor_params.yaml](sensor_params.yaml).
+   The TI1843 example used for L1 is not a verified capture profile for
+   either dataset.
+3. **Complete the [literature matrix](docs/lit_matrix.xlsx).** The existing
+   workbook contains 29 entries. Review full papers, check duplicates and
+   document screening before claiming the 40-paper target or novelty.
 
 ## Sprint 1
 
